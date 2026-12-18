@@ -7,9 +7,9 @@
     "note": "Nur Abweichungen vom Bund. § 2 = nach Landesrecht jagdbare Arten (Neozoen, Rabenvögel, Nilgans); § 3 Abs. 1 = abweichende Jagdzeiten; § 3 Abs. 2 = keine Jagdzeiten (ganzjährig geschont). Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. Nicht genannte Arten (Schwarzwild, Muffelwild, Iltis, Hermelin, Stock-/Krick-/Pfeifente, Silbermöwe, Fasan u. a.) folgen der Bundesjagdzeit. Jungfüchse/Jungkaninchen ohne eigene DVO-Jagdzeit erben die Bundeszeit (ganzjährig).",
     "deferred": [
       "§ 3 Abs. 1 Nr. 11a: Ringeltauben (Alttauben) – Schadensabwehr-Zusatzfenster 20.8.–31.10. und 21.2.–31.3. (nur auf Alttauben, die in Trupps auf Ackerland/Neueinsaaten einfallen). Gestapeltes Sonderregime über die geerbte Bundes-Kernzeit (1.11.–20.2.); nicht abbildbar.",
-      "§ 3 Abs. 1 Nr. 11b: Ringeltauben (Jungtauben) – das Schadensabwehr-Teilfenster 21.2.–31.3. ist als Maßgabe nur im notes erfasst; modelliert ist die ganzjährige Jungtauben-Jagdzeit.",
+      "§ 3 Abs. 1 Nr. 11b: Ringeltauben (Jungtauben) – das Schadensabwehr-Teilfenster 21.2.–31.3. ist als Maßgabe in conditionNotes erfasst; modelliert ist die ganzjährige Jungtauben-Jagdzeit.",
       "§ 3 Abs. 1 Nr. 13: Höckerschwäne – verkürzte Jagdzeit 1.11.–30.11. in den Vogelschutzgebieten der Anlage. Räumliche Maßgabe, in conditionNotes erfasst.",
-      "§ 3 Abs. 1 Nrn. 14/15: Grau- und Kanadagänse – in den Vogelschutzgebieten der Anlage verkürzte Jagdzeit 16.7.–30.11. (statt bis 15.2.). Räumliche Maßgabe, nur in notes erfasst.",
+      "§ 3 Abs. 1 Nrn. 14/15: Grau- und Kanadagänse – in den Vogelschutzgebieten der Anlage verkürzte Jagdzeit 16.7.–30.11. (statt bis 15.2.). Räumliche Maßgabe, in conditionNotes erfasst.",
       "§§ 1, 4, 5: sachliche Verbote/Erleichterungen, Schwarzwild-Setzzeit und ASP-Regelungen (§ 14d SchwPestV), Wildschaden-Schutzvorrichtungen. Keine Jagdzeiten."
     ],
     "urls": [
@@ -234,7 +234,9 @@
     {
       "key": "ringeltaube/jung",
       "type": "year-round",
-      "notes": "DVO-NJagdG § 3 Abs. 1 Nr. 11b: Ringeltauben (Jungtauben) ganzjährig; Maßgabe: vom 21. Februar bis 31. März nur zur Schadensabwehr auf Alttauben/Jungtauben, die in Trupps auf Ackerland oder Neueinsaaten einfallen. Alttauben folgen der Bundeszeit (1.11.–20.2.) zzgl. Schadensabwehr-Fenster (siehe source.deferred)."
+      "conditional": true,
+      "conditionNotes": "Vom 21. Februar bis 31. März nur zur Schadensabwehr und nur auf Jungtauben, die in Trupps auf Ackerland oder auf Neueinsaaten von Grünland oder Baumschulkulturen einfallen.",
+      "notes": "DVO-NJagdG § 3 Abs. 1 Nr. 11b: Ringeltauben (Jungtauben) ganzjährig; Maßgabe: vom 21. Februar bis 31. März nur zur Schadensabwehr auf Jungtauben, die in Trupps auf Ackerland oder Neueinsaaten einfallen. Alttauben folgen der Bundeszeit (1.11.–20.2.) zzgl. Schadensabwehr-Fenster (siehe source.deferred)."
     },
     {
       "key": "tuerkentaube",
@@ -246,13 +248,17 @@
       "key": "graugans",
       "type": "range",
       "periods": [{ "start": "07-16", "end": "02-15" }],
-      "notes": "DVO-NJagdG § 3 Abs. 1 Nr. 14 (Fassung der VO vom 5. Oktober 2026): Graugänse 16. Juli bis 15. Februar. In den Vogelschutzgebieten der Anlage nur 16. Juli bis 30. November (siehe source.deferred)."
+      "conditional": true,
+      "conditionNotes": "In den Vogelschutzgebieten der Anlage zur DVO-NJagdG nur 16. Juli bis 30. November.",
+      "notes": "DVO-NJagdG § 3 Abs. 1 Nr. 14 (Fassung der VO vom 5. Oktober 2026): Graugänse 16. Juli bis 15. Februar, in den in der Anlage genannten Vogelschutzgebieten 16. Juli bis 30. November."
     },
     {
       "key": "kanadagans",
       "type": "range",
       "periods": [{ "start": "07-16", "end": "02-15" }],
-      "notes": "DVO-NJagdG § 3 Abs. 1 Nr. 15 (Fassung der VO vom 5. Oktober 2026): Kanadagänse 16. Juli bis 15. Februar. In den Vogelschutzgebieten der Anlage nur 16. Juli bis 30. November (siehe source.deferred)."
+      "conditional": true,
+      "conditionNotes": "In den Vogelschutzgebieten der Anlage zur DVO-NJagdG nur 16. Juli bis 30. November.",
+      "notes": "DVO-NJagdG § 3 Abs. 1 Nr. 15 (Fassung der VO vom 5. Oktober 2026): Kanadagänse 16. Juli bis 15. Februar, in den in der Anlage genannten Vogelschutzgebieten 16. Juli bis 30. November."
     },
     {
       "key": "nonnengans",
