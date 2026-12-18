@@ -1,9 +1,14 @@
 {
   "source": {
-    "regulation": "Verordnung über die Jagdzeiten (BJagdZeitV) vom 2. April 1977 (BGBl. I S. 531), zuletzt geändert durch Art. 2 V v. 7.3.2018 (BGBl. I S. 226)",
-    "speciesBasis": "Jagdbare Tierarten nach § 2 Bundesjagdgesetz (BJagdG)",
-    "asOf": "2026-06-01",
-    "note": "Bundesweite Default-Jagdzeiten und vollständiges Artenverzeichnis nach § 2 BJagdG. Arten ohne Jagdzeit sind als type 'closed' geführt. `key` referenziert data/taxonomy.json; ganze-Art-Einträge werden beim Merge in ihre Klassen-Atome expandiert. Sammeleinträge der VO (Dam-/Sikawild, Enten-/Gänse-/Möwengruppen, Stein-/Baummarder) sind hier auf Einzelarten/-klassen aufgeteilt."
+    "regulation": "Verordnung über die Jagdzeiten (JagdzeitV 1977) vom 2. April 1977 (BGBl. I S. 531), zuletzt geändert durch Art. 2 V v. 7.3.2018 (BGBl. I S. 226)",
+    "speciesBasis": "Jagdbare Tierarten nach § 2 Bundesjagdgesetz (BJagdG), zuletzt geändert durch Art. 1 G v. 29.3.2026 (BGBl. 2026 I Nr. 87); Wolf: §§ 22b–22f BJagdG",
+    "asOf": "2026-12-17",
+    "note": "Bundesweite Default-Jagdzeiten und vollständiges Artenverzeichnis nach § 2 BJagdG. Arten ohne Jagdzeit sind als type 'closed' geführt. `key` referenziert data/taxonomy.json; ganze-Art-Einträge werden beim Merge in ihre Klassen-Atome expandiert. Sammeleinträge der VO (Dam-/Sikawild, Enten-/Gänse-/Möwengruppen, Stein-/Baummarder) sind hier auf Einzelarten/-klassen aufgeteilt.",
+    "urls": [
+      "https://www.gesetze-im-internet.de/bjagdg/",
+      "https://www.gesetze-im-internet.de/jagdzeitv_1977/",
+      "https://www.recht.bund.de/bgbl/1/2026/87/VO.html"
+    ]
   },
   "seasons": [
     {
@@ -396,8 +401,10 @@
     },
     {
       "key": "wolf",
-      "type": "closed",
-      "notes": "§ 2 BJagdG jagdbare Art (Haarwild); keine Jagdzeit — streng geschützt, ganzjährig geschont."
+      "type": "range",
+      "conditional": true,
+      "conditionNotes": "Keine allgemeine Jagdzeit. Solange kein revierübergreifender Managementplan des Landes besteht, ist die Jagd nur mit behördlicher Genehmigung bzw. unter den engen Voraussetzungen des § 22d Abs. 3 und 4 BJagdG zulässig (z. B. nach festgestelltem Nutztierriss trotz Herdenschutz).",
+      "notes": "§ 2 Abs. 1 Nr. 1 BJagdG (Wolf aufgenommen durch G v. 29.03.2026, BGBl. 2026 I Nr. 87, in Kraft seit 2. April 2026); nicht in der JagdzeitV. § 22d Abs. 2 Satz 4: 'Ist ein Managementplan nach Satz 1 erstellt worden, darf die Jagd auf den Wolf jeweils vom 1. Juli bis zum 31. Oktober ausgeübt werden'. Diese Jagdzeit gilt nur in Ländern mit Managementplan und ist dort im Landes-Delta geführt. Elterntierschutz: § 22 Abs. 4 Satz 1 BJagdG."
     },
     {
       "key": "wildkatze",

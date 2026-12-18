@@ -3,9 +3,13 @@
   "name": "Brandenburg",
   "source": {
     "regulation": "Verordnung zur Durchführung des Jagdgesetzes für das Land Brandenburg (BbgJagdDV) vom 28. Juni 2019 (GVBl.II/19, Nr. 45), zuletzt geändert durch Artikel 2 des Gesetzes vom 24. März 2026 (GVBl.I/26, Nr. 8, S. 3, ber. GVBl.I/26 Nr. 10)",
-    "asOf": "2026-06-01",
+    "asOf": "2026-12-17",
     "note": "Nur Abweichungen vom Bund. § 5 Abs. 1 erklärt zusätzliche Arten zu jagdbaren Arten (Mink, Marderhund, Waschbär, Wolf, Wolfshybrid, Nilgans, Rabenkrähe, Nebelkrähe, Elster). § 5 Abs. 2 setzt abweichende Jagdzeiten (Tabelle Nr. 1–12). § 5 Abs. 3 verschont aufgeführte Arten ganzjährig. Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. Keys referenzieren data/taxonomy.json. Nicht genannte Arten (z. B. Schwarzwild, Fuchs, Feldhase, Waldschnepfe) folgen der Bundesjagdzeit. Verbatim aus der konsolidierten BRAVORS-Fassung (Stand: Änderung 24.03.2026); ältere Sekundärquellen mit abweichenden Daten (z. B. Reh/Rot/Damwild bis 31. Januar, Jagdruhe 1.6.–31.7., 'vorbehaltlich § 10') sind überholt — § 10 wurde durch die Änderung vom 24.03.2026 aufgehoben.",
-    "deferred": []
+    "deferred": [],
+    "urls": [
+      "https://bravors.brandenburg.de/verordnungen/bbgjagddv",
+      "https://bravors.brandenburg.de/fm/76/Amtsblatt%2045_26.pdf"
+    ]
   },
   "seasons": [
     {
@@ -303,6 +307,13 @@
       "key": "muffelwild",
       "type": "closed",
       "notes": "BbgJagdDV § 5 Abs. 3: Muffelwild ganzjährig mit der Jagd zu verschonen (Bund hätte 1. August bis 31. Januar)."
+    },
+    {
+      "key": "wolf",
+      "type": "range",
+      "conditional": true,
+      "conditionNotes": "Keine allgemeine Jagdzeit. Nur in Interventionsgebieten (1,5 km um einen Schadensort) nach Information durch die untere Jagdbehörde, jeweils acht Wochen; landesweit höchstens zehn Wölfe im Jagdjahr 2026/27. Nicht auf Bundesflächen und in vier FFH-Gebieten.",
+      "notes": "BbgJagdDV § 5 Abs. 3: Wolf ganzjährig mit der Jagd zu verschonen. Die Allgemeinverfügung des MLEUV vom 3. November 2026 (Managementplan, ABl. 2026 Nr. 45 S. 943, in Kraft seit 19. November 2026) hebt die Schonzeit nur in Interventionsgebieten auf. Das Verhältnis zur Bundesjagdzeit 1.7.–31.10. (§ 22d Abs. 2 BJagdG) außerhalb dieser Gebiete ist nicht ausdrücklich geregelt."
     }
   ]
 }

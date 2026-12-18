@@ -2,15 +2,19 @@
   "state": "BW",
   "name": "Baden-Württemberg",
   "source": {
-    "regulation": "Verordnung des Ministeriums Ländlicher Raum zur Durchführung des Jagd- und Wildtiermanagementgesetzes (DVO JWMG) vom 2. April 2015 (GBl. 2015 S. 202), § 10 Jagdzeiten in der Fassung vom 13. Januar 2026, gültig ab 22. Januar 2026 (konsolidierte Fassung V12; Artenuniversum nach Anlage zu § 7 JWMG)",
-    "asOf": "2026-06-01",
+    "regulation": "Verordnung des Ministeriums Ländlicher Raum zur Durchführung des Jagd- und Wildtiermanagementgesetzes (DVO JWMG) vom 2. April 2015 (GBl. S. 202), § 10 neu gefasst durch Art. 1 VO v. 13. Januar 2026 (GBl. 2026 Nr. 1, in Kraft seit 22. Januar 2026); DVO zuletzt geändert durch Art. 27 G v. 10. Februar 2026 (GBl. 2026 Nr. 20, nur § 12)",
+    "asOf": "2026-12-17",
     "note": "Nur Abweichungen vom Bund. Quelle: § 10 DVO JWMG (Stand 22.1.2026, jlr-WildTManagGDVBWV12P10) zusammen mit der Anlage zu § 7 JWMG (Managementstufen). § 7 Abs. 7 JWMG: Für Arten des Schutzmanagements darf keine Jagdzeit bestimmt werden; in BW jagdbar sind nur Arten des Nutzungs- und Entwicklungsmanagements. Arten, die in BW dem Schutzmanagement zugeordnet sind oder nicht im BW-Artenuniversum (Anlage zu § 7 JWMG) stehen, aber bundesrechtlich eine Jagdzeit hätten, sind hier als 'closed' geführt (Rebhuhn, Mauswiesel, Wildtruthuhn, übrige Enten, übrige Gänse, Möwen). Marderhund/Waschbär/Nutria/Mink/Nilgans/Rostgans sind seit der Novelle vom 22.1.2026 ganzjährig (Elterntierschutz nach § 41 Abs. 3 JWMG bleibt unberührt). Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. Nicht abweichende Arten (Schwarzwild ganzjährig, Stock-/Pfeif-/Krick-/Reiher-/Tafelente) folgen der Bundesjagdzeit.",
     "deferred": [
       "§ 10 Abs. 1 Nr. 15b: Fuchs – Maßgaben in Hegegemeinschafts-/Fachkonzept-/Managementkonzeptions-Gebieten: Jungfüchse zusätzliches Frühjahrsfenster 16.4.–30.6. UND Verlängerung der Jagdzeit aller Füchse bis zum letzten Tag des Februars (statt 15.2.). Räumlich bedingtes, gestapeltes Sonderregime über die unbedingte Kernzeit (Füchse 1.7.–15.2.); im Modell nicht abbildbar, daher nur in notes erfasst.",
       "§ 10 Abs. 1 Nr. 24/26: Grau- und Kanadagans – Jungtiere ganzjährig außerhalb der allgemeinen Schonzeit (§ 41 Abs. 2 JWMG) zusätzlich zur allgemeinen Landeszeit. Gestapeltes Jungtier-Sonderregime; Graugans/Kanadagans haben keine Klassen-Atome in der Taxonomie, daher nur in notes erfasst.",
       "§ 10 Abs. 2: Gelegebehandlung bei Gänsearten des Nutzungs-/Entwicklungsmanagements auch außerhalb der Jagdzeit in Gebieten mit genehmigter Managementkonzeption/Fachkonzept. Eingriff in Gelege, keine Jagdzeit.",
       "§ 10 Abs. 1 Satz 2 und Abs. 3 (§ 41 Abs. 3, 5, 6 JWMG): Verbot der Bejagung der zur Aufzucht notwendigen Elterntiere bis zum Selbstständigwerden der Jungtiere (gilt auch für Arten ohne Schonzeit) sowie weitere Beschränkungen. Allgemeine Maßgabe, keine eigene Jagdzeit.",
-      "Allgemeine Schonzeit 16.2.–15.4. (§ 41 Abs. 2 JWMG) als Bezugsrahmen der 'ganzjährig außerhalb der allgemeinen Schonzeit'-Klauseln; nicht als eigener Datensatz modelliert."
+      "Allgemeine Schonzeit 16.2.–15.4. (§ 41 Abs. 2 JWMG) als Bezugsrahmen der 'ganzjährig außerhalb der allgemeinen Schonzeit'-Klauseln; nicht als eigener Datensatz modelliert.",
+      "§ 10 Abs. 1 Nr. 6 a: Muffelwild – Widder zusätzlich 1. bis 31. Mai. Die Taxonomie-Atome (jaehrling/adult) bilden die Trennung Widder/Schafe nicht ab; modelliert ist nur die für alle Klassen geltende Zeit 1.9.–31.1."
+    ],
+    "urls": [
+      "https://www.baden-wuerttemberg.de/de/service/gesetze-und-verordnungen/gesetzblatt/detail/2026-1"
     ]
   },
   "seasons": [
@@ -374,6 +378,17 @@
       "key": "heringsmoewe",
       "type": "closed",
       "notes": "Möwen sind in der Anlage zu § 7 JWMG nicht als BW-Wildtiere aufgeführt und haben keine Jagdzeit in § 10 DVO JWMG – ganzjährig geschont (Bund hätte 1. Oktober bis 10. Februar)."
+    },
+    {
+      "key": "muffelwild",
+      "type": "range",
+      "periods": [{ "start": "09-01", "end": "01-31" }],
+      "notes": "DVO JWMG § 10 Abs. 1 Nr. 6: Widder 1. bis 31. Mai und 1. September bis 31. Januar; Schafe und Lämmer 1. September bis 31. Januar (Bund 1. August bis 31. Januar). Das Mai-Fenster gilt nur für Widder und ist nicht modelliert (siehe source.deferred)."
+    },
+    {
+      "key": "wolf",
+      "type": "closed",
+      "notes": "Der Wolf unterliegt seit 24.12.2025 dem JWMG (Entwicklungsmanagement; VO v. 18.12.2025, GBl. 2025 Nr. 159); § 10 DVO JWMG bestimmt keine Jagdzeit → ganzjährig zu verschonen (§ 41 Abs. 1 Satz 3 JWMG). § 1 JWMG schließt das BJagdG weitgehend aus; ob § 22d BJagdG dennoch gilt, ist ungeklärt."
     }
   ]
 }

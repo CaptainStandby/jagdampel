@@ -2,10 +2,15 @@
   "state": "HE",
   "name": "Hessen",
   "source": {
-    "regulation": "Verordnung zur Ausführung des Bundesjagdgesetzes und des Hessischen Jagdgesetzes (Hessische Jagdverordnung – HJagdV) vom 24. Oktober 2022 (GVBl. S. 530, 563), § 2 (Jagd- und Schonzeiten)",
-    "asOf": "2026-06-01",
+    "regulation": "Hessische Jagdverordnung (HJagdV) vom 24. Oktober 2022 (GVBl. S. 530, 563), geändert durch VO vom 3. März 2026 (GVBl. 2026 Nr. 14), zuletzt geändert durch Art. 3 des Gesetzes vom 20. Mai 2026 (GVBl. 2026 Nr. 32, in Kraft seit 28. Mai 2026), § 2 (Jagd- und Schonzeiten)",
+    "asOf": "2026-12-17",
     "note": "Nur Abweichungen vom Bund. § 2 Abs. 1 = Jagdzeiten der landesrechtlichen Zusatzarten (§ 1 HJagdV); Abs. 2 = hessische Abweichungen von der Bundes-JagdzeitV; Abs. 3–5 = räumliche/bestandsabhängige Maßgaben (als conditional erfasst). 'ganzjährig' steht in Jagdzeit-Tabellen und bedeutet ganzjährig BEJAGBAR. 'keine Jagdzeit' = closed. Keys referenzieren data/taxonomy.json.",
-    "deferred": "§ 2a HJagdV regelt nur einzelaktbezogene Ausnahmen für Wölfe/Wolfshybriden (schwerkrankes Tier erlegen, Nachsuche, Inbesitznahme, Fang zur Besenderung) nach § 45 Abs. 7 BNatSchG – keine Jagdzeit. Wölfe bleiben daher closed (aus dem Bund übernommen)."
+    "deferred": "Keine offenen Punkte. § 2a HJagdV (Einzelakte zu Wölfen/Wolfshybriden) wurde durch Art. 3 G v. 20. Mai 2026 aufgehoben.",
+    "urls": [
+      "https://rp-kassel.hessen.de/sites/rp-kassel.hessen.de/files/2026-03/gvbl_2026_nr_14_aendvo_hjagdvo_regelungstext.pdf",
+      "https://verkuendung.hessen.de/sites/verkuendung.hessen.de/files/veroeffentlichungsplattform_plugin/published/1416/GVBl_2026_Nr_32_Regelungstext.pdf",
+      "https://rp-kassel.hessen.de/revieruebergreifender-managementplan-fuer-das-land-hessen-im-jagdjahr-20262027"
+    ]
   },
   "seasons": [
     {
@@ -301,12 +306,12 @@
       "key": "rostgans/adult",
       "type": "range",
       "periods": [{ "start": "09-01", "end": "01-15" }],
-      "notes": "HJagdV § 2 Abs. 1: Rostgänse 1. September bis 15. Januar. Landesrechtlich jagdbare Art (§ 1)."
+      "notes": "HJagdV § 2 Abs. 2 Nr. 2: Rostgänse 1. September bis 15. Januar."
     },
     {
       "key": "rostgans/juvenil",
       "type": "year-round",
-      "notes": "HJagdV § 2 Abs. 1: juvenile Rostgänse ganzjährig. Landesrechtlich jagdbare Art (§ 1)."
+      "notes": "HJagdV § 2 Abs. 2 Nr. 2: juvenile Rostgänse ganzjährig."
     },
     {
       "key": "marderhund",
@@ -357,6 +362,14 @@
       "key": "goldschakal",
       "type": "closed",
       "notes": "HJagdV § 2 Abs. 1: Goldschakale keine Jagdzeit. Landesrechtlich gelistete Art (§ 1) ohne Jagdzeit."
+    },
+    {
+      "key": "wolf",
+      "type": "range",
+      "periods": [{ "start": "07-01", "end": "10-31" }],
+      "conditional": true,
+      "conditionNotes": "Nur nach Maßgabe des revierübergreifenden Managementplans (§ 22d Abs. 2 BJagdG). Jagdjahr 2026/27: Allgemeinverfügung des RP Kassel – höchstens vier juvenile Wölfe (abzüglich Anrechnungen), ausschließlich im Lahn-Dill-Kreis.",
+      "notes": "§ 22d Abs. 2 Satz 4 BJagdG: 1. Juli bis 31. Oktober, da für Hessen ein Managementplan besteht. Die frühere hessische Regelung 'keine Jagdzeit' wurde durch Art. 3 G v. 20. Mai 2026 (GVBl. 2026 Nr. 32) gestrichen."
     }
   ]
 }
