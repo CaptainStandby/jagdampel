@@ -2,14 +2,18 @@
   "state": "NW",
   "name": "Nordrhein-Westfalen",
   "source": {
-    "regulation": "Verordnung über die Jagdzeiten (Landesjagdzeitenverordnung - LJZeitVO) vom 28. Mai 2015 (GV. NRW. S. 468), zuletzt geändert durch Verordnung vom 8. März 2024 (in Kraft getreten am 29. März 2024); § 1 zuletzt geändert durch Verordnung vom 26. Januar 2023",
-    "asOf": "2026-06-01",
-    "note": "Nur Abweichungen vom Bund. Quelle: konsolidierte Fassung der LJZeitVO (Stand 29.03.2024) auf recht.nrw.de. § 1 = abweichende/landesrechtliche Jagdzeiten; § 2 = Schonzeiten (zu verschonen). In NRW nicht in § 1 LJZeitVO genannte jagdbare Arten haben keine Jagdzeit und sind ganzjährig geschont (closed). Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. Nicht aufgeführte Arten (z. B. Schwarzwild, Muffelwild, Ringeltaube, Höckerschwan, Stockente-Abweichung dennoch gelistet) folgen der jeweils zutreffenden Regel; Rotwild/Sika/Dam Alttiere und Hirsche sowie Reh-Ricken entsprechen dem Bund und werden vererbt.",
+    "regulation": "Verordnung über die Jagdzeiten (Landesjagdzeitenverordnung - LJZeitVO) vom 28. Mai 2015 (GV. NRW. S. 468), zuletzt geändert durch Verordnung vom 8. März 2024 (GV. NRW. S. 186, in Kraft seit 29. März 2024)",
+    "asOf": "2026-12-17",
+    "note": "Nur Abweichungen vom Bund. Quelle: konsolidierte Fassung der LJZeitVO (Stand 29.03.2024) auf recht.nrw.de. § 1 = abweichende/landesrechtliche Jagdzeiten; § 2 = Schonzeiten (zu verschonen). In NRW nicht in § 1 LJZeitVO genannte jagdbare Arten haben keine Jagdzeit und sind ganzjährig geschont (closed). Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. Nicht aufgeführte Arten (z. B. Schwarzwild, Muffelwild, Ringeltaube, Höckerschwan) folgen der jeweils zutreffenden Regel; Rotwild/Sika/Dam Alttiere und Hirsche sowie Reh-Ricken entsprechen dem Bund und werden vererbt.",
     "deferred": [
       "§ 1 Abs. 1 Nr. 5 / Abs. 3: Schwarzwild – Grund-Jagdzeit 1.8.–31.1., Frischlinge (noch nicht einjährig) ganzjährig; nach Abs. 3 darf Schwarzwild jedoch bis zum 31. Januar 2028 ganzjährig bejagt werden (vorbehaltlich § 22 Abs. 4 BJagdG). Effektiv aktuell ganzjährig = Bund; daher kein Delta. Befristetes Sonderregime und die separate Frischlings-Klasse sind im Modell nicht abbildbar (kein Klassen-Split bei Schwarzwild).",
       "§ 1 Abs. 2: Sind die Schonzeiten für Wildkaninchen, Ringeltauben und Rabenkrähen von der unteren Jagdbehörde zur Vermeidung übermäßiger Wildschäden aufgehoben, ist die Jagd auch in den Setz- und Brutzeiten zulässig (§ 22 Abs. 4 S. 2 BJagdG). Behördliche Einzelfall-Maßgabe, keine generelle Jagdzeit.",
       "§ 2 Nr. 2: Grau-, Kanada- und Nilgänse sind in den Schongebieten 'Unterer Niederrhein' und 'Weseraue' vom 15. Oktober bis 31. Januar zu verschonen (räumliche Maßgabe; Gebietsgrenzen nur als Freitext in conditionNotes der jeweiligen Gänse-Einträge). Die allgemeine Landes-Jagdzeit 16.7.–31.1. gilt außerhalb dieser Gebiete.",
-      "§ 1 Abs. 1 Nr. 5 Frischlinge 'ganzjährig': Schwarzwild kennt im Modell keinen Klassen-Split; Frischlinge nicht separat modelliert (siehe oben)."
+      "§ 1 Abs. 1 Nr. 5 Frischlinge 'ganzjährig': Schwarzwild kennt im Modell keinen Klassen-Split; Frischlinge nicht separat modelliert (siehe oben).",
+      "AUSSTEHEND (nicht verkündet bis GV. NRW. 2026 Nr. 40): Fünfte Verordnung zur Änderung der LJZeitVO (Vorlage 18/5640; Einvernehmen des Landtags am 25.11.2026), in Kraft am Tag nach der Verkündung: Rehböcke 15.4.–31.1., Schmalrehe 15.4.–31.5. und 1.9.–31.1., adulte Waschbären 16.7.–15.3. Nach Verkündung importieren."
+    ],
+    "urls": [
+      "https://recht.nrw.de/lrgv/rechtsverordnung/29032024-verordnung-ueber-die-jagdzeiten-landesjagdzeitenverordnung-ljzeitvo1/"
     ]
   },
   "seasons": [
@@ -22,14 +26,20 @@
     {
       "key": "rotwild/schmaltier",
       "type": "range",
-      "periods": [{ "start": "05-01", "end": "05-31" }],
-      "notes": "LJZeitVO § 1 Abs. 1 Nr. 1: Rotwild 'Schmaltiere und Schmalspießer vom 1. Mai bis 31. Mai' (Bund: Schmaltiere 1. Juni bis 31. Januar)."
+      "periods": [
+        { "start": "05-01", "end": "05-31" },
+        { "start": "08-01", "end": "01-31" }
+      ],
+      "notes": "LJZeitVO § 1 Abs. 1 Nr. 1: 'Rotwild vom 1. August bis 31. Januar', zusätzlich 'Schmaltiere und Schmalspießer vom 1. Mai bis 31. Mai'. Die Mai-Zeit tritt zur allgemeinen Jagdzeit hinzu (Begründung Vorlage 16/2211: 'neu aufgenommene Jagdzeit')."
     },
     {
       "key": "rotwild/schmalspiesser",
       "type": "range",
-      "periods": [{ "start": "05-01", "end": "05-31" }],
-      "notes": "LJZeitVO § 1 Abs. 1 Nr. 1: Rotwild 'Schmaltiere und Schmalspießer vom 1. Mai bis 31. Mai' (Bund: Schmalspießer 1. Juni bis 28. Februar)."
+      "periods": [
+        { "start": "05-01", "end": "05-31" },
+        { "start": "08-01", "end": "01-31" }
+      ],
+      "notes": "LJZeitVO § 1 Abs. 1 Nr. 1: 'Rotwild vom 1. August bis 31. Januar', zusätzlich 'Schmaltiere und Schmalspießer vom 1. Mai bis 31. Mai'. Die Mai-Zeit tritt zur allgemeinen Jagdzeit hinzu (Begründung Vorlage 16/2211: 'neu aufgenommene Jagdzeit')."
     },
 
     {
@@ -41,14 +51,20 @@
     {
       "key": "damwild/schmaltier",
       "type": "range",
-      "periods": [{ "start": "05-01", "end": "05-31" }],
-      "notes": "LJZeitVO § 1 Abs. 1 Nr. 2: Dam- und Sikawild 'Schmaltiere und Schmalspießer vom 1. Mai bis 31. Mai' (Bund: 1. Juli bis 31. Januar)."
+      "periods": [
+        { "start": "05-01", "end": "05-31" },
+        { "start": "08-01", "end": "01-31" }
+      ],
+      "notes": "LJZeitVO § 1 Abs. 1 Nr. 2: 'Dam- und Sikawild vom 1. August bis 31. Januar', zusätzlich 'Schmaltiere und Schmalspießer vom 1. Mai bis 31. Mai'. Die Mai-Zeit tritt zur allgemeinen Jagdzeit hinzu (Begründung Vorlage 16/2211: 'neu aufgenommene Jagdzeit')."
     },
     {
       "key": "damwild/schmalspiesser",
       "type": "range",
-      "periods": [{ "start": "05-01", "end": "05-31" }],
-      "notes": "LJZeitVO § 1 Abs. 1 Nr. 2: Dam- und Sikawild 'Schmaltiere und Schmalspießer vom 1. Mai bis 31. Mai' (Bund: 1. Juli bis 28. Februar)."
+      "periods": [
+        { "start": "05-01", "end": "05-31" },
+        { "start": "08-01", "end": "01-31" }
+      ],
+      "notes": "LJZeitVO § 1 Abs. 1 Nr. 2: 'Dam- und Sikawild vom 1. August bis 31. Januar', zusätzlich 'Schmaltiere und Schmalspießer vom 1. Mai bis 31. Mai'. Die Mai-Zeit tritt zur allgemeinen Jagdzeit hinzu (Begründung Vorlage 16/2211: 'neu aufgenommene Jagdzeit')."
     },
     {
       "key": "damwild/alttier",
@@ -72,14 +88,20 @@
     {
       "key": "sikawild/schmaltier",
       "type": "range",
-      "periods": [{ "start": "05-01", "end": "05-31" }],
-      "notes": "LJZeitVO § 1 Abs. 1 Nr. 2: Dam- und Sikawild 'Schmaltiere und Schmalspießer vom 1. Mai bis 31. Mai' (Bund: 1. Juli bis 31. Januar)."
+      "periods": [
+        { "start": "05-01", "end": "05-31" },
+        { "start": "08-01", "end": "01-31" }
+      ],
+      "notes": "LJZeitVO § 1 Abs. 1 Nr. 2: 'Dam- und Sikawild vom 1. August bis 31. Januar', zusätzlich 'Schmaltiere und Schmalspießer vom 1. Mai bis 31. Mai'. Die Mai-Zeit tritt zur allgemeinen Jagdzeit hinzu (Begründung Vorlage 16/2211: 'neu aufgenommene Jagdzeit')."
     },
     {
       "key": "sikawild/schmalspiesser",
       "type": "range",
-      "periods": [{ "start": "05-01", "end": "05-31" }],
-      "notes": "LJZeitVO § 1 Abs. 1 Nr. 2: Dam- und Sikawild 'Schmaltiere und Schmalspießer vom 1. Mai bis 31. Mai' (Bund: 1. Juli bis 28. Februar)."
+      "periods": [
+        { "start": "05-01", "end": "05-31" },
+        { "start": "08-01", "end": "01-31" }
+      ],
+      "notes": "LJZeitVO § 1 Abs. 1 Nr. 2: 'Dam- und Sikawild vom 1. August bis 31. Januar', zusätzlich 'Schmaltiere und Schmalspießer vom 1. Mai bis 31. Mai'. Die Mai-Zeit tritt zur allgemeinen Jagdzeit hinzu (Begründung Vorlage 16/2211: 'neu aufgenommene Jagdzeit')."
     },
     {
       "key": "sikawild/alttier",
@@ -211,9 +233,8 @@
     },
     {
       "key": "wildtruthuhn/hahn",
-      "type": "range",
-      "periods": [{ "start": "03-16", "end": "04-30" }],
-      "notes": "LJZeitVO § 1 Abs. 1 Nr. 18: Wildtruthähne vom 16. März bis 30. April (Bund: 15. März bis 15. Mai und 1. Oktober bis 15. Januar)."
+      "type": "closed",
+      "notes": "Wildtruthähne unterliegen in NRW nicht mehr dem Jagdrecht (gestrichen durch das Dritte Gesetz zur Änderung des LJG, siehe Vorlage 18/5640). Die Zeile in LJZeitVO § 1 Abs. 1 Nr. 18 (16. März bis 30. April) läuft leer."
     },
     {
       "key": "wildtruthuhn/henne",
@@ -253,7 +274,29 @@
     {
       "key": "nilgans/juvenil",
       "type": "year-round",
-      "notes": "LJZeitVO § 1 Abs. 1 Nr. 21: Juvenile Nilgänse ganzjährig, vorbehaltlich § 22 Abs. 4 BJagdG. Landesrechtlich jagdbare Art."
+      "conditional": true,
+      "conditionNotes": "§ 2 Nr. 2 LJZeitVO: In den Schongebieten 'Unterer Niederrhein' und 'Weseraue' sind Nilgänse vom 15. Oktober bis 31. Januar zu verschonen (Gebietsgrenzen siehe source.deferred). Außerhalb dieser Gebiete gilt die ganzjährige Jagdzeit.",
+      "notes": "LJZeitVO § 1 Abs. 1 Nr. 21: 'Juvenile Nilgänse mit Ausnahme der Beschränkung nach § 2 Nummer 2' ganzjährig, vorbehaltlich § 22 Abs. 4 BJagdG. Landesrechtlich jagdbare Art."
+    },
+    {
+      "key": "blaessgans",
+      "type": "closed",
+      "notes": "LJZeitVO § 1 Abs. 1 Nr. 21 nennt nur Grau-, Kanada- und Nilgänse; Blässgänse haben in NRW keine Jagdzeit (Bund hätte 1. November bis 15. Januar)."
+    },
+    {
+      "key": "saatgans",
+      "type": "closed",
+      "notes": "LJZeitVO § 1 Abs. 1 Nr. 21 nennt nur Grau-, Kanada- und Nilgänse; Saatgänse haben in NRW keine Jagdzeit (Bund hätte 1. November bis 15. Januar)."
+    },
+    {
+      "key": "ringelgans",
+      "type": "closed",
+      "notes": "LJZeitVO § 1 Abs. 1 Nr. 21 nennt nur Grau-, Kanada- und Nilgänse; Ringelgänse haben in NRW keine Jagdzeit (Bund hätte 1. November bis 15. Januar)."
+    },
+    {
+      "key": "gamswild",
+      "type": "closed",
+      "notes": "Gamswild ist weder in § 1 LJZeitVO noch im Katalog des § 2 LJG NRW genannt; keine Jagdzeit in NRW (Bund hätte 1. August bis 15. Dezember)."
     },
     {
       "key": "stockente",

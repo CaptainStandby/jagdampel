@@ -2,15 +2,20 @@
   "state": "NI",
   "name": "Niedersachsen",
   "source": {
-    "regulation": "Verordnung zur Durchführung des Niedersächsischen Jagdgesetzes (DVO-NJagdG) vom 23. Mai 2008 (Nds. GVBl. S. 194), zuletzt geändert durch Verordnung vom 18. Januar 2021 (Nds. GVBl. S. 24)",
-    "asOf": "2026-06-01",
+    "regulation": "Verordnung zur Durchführung des Niedersächsischen Jagdgesetzes (DVO-NJagdG) vom 23. Mai 2008 (Nds. GVBl. S. 194), zuletzt geändert durch Verordnung vom 5. Oktober 2026 (Nds. GVBl. 2026 Nr. 84, in Kraft seit 6. Oktober 2026)",
+    "asOf": "2026-12-17",
     "note": "Nur Abweichungen vom Bund. § 2 = nach Landesrecht jagdbare Arten (Neozoen, Rabenvögel, Nilgans); § 3 Abs. 1 = abweichende Jagdzeiten; § 3 Abs. 2 = keine Jagdzeiten (ganzjährig geschont). Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. Nicht genannte Arten (Schwarzwild, Muffelwild, Iltis, Hermelin, Stock-/Krick-/Pfeifente, Silbermöwe, Fasan u. a.) folgen der Bundesjagdzeit. Jungfüchse/Jungkaninchen ohne eigene DVO-Jagdzeit erben die Bundeszeit (ganzjährig).",
     "deferred": [
       "§ 3 Abs. 1 Nr. 11a: Ringeltauben (Alttauben) – Schadensabwehr-Zusatzfenster 20.8.–31.10. und 21.2.–31.3. (nur auf Alttauben, die in Trupps auf Ackerland/Neueinsaaten einfallen). Gestapeltes Sonderregime über die geerbte Bundes-Kernzeit (1.11.–20.2.); nicht abbildbar.",
       "§ 3 Abs. 1 Nr. 11b: Ringeltauben (Jungtauben) – das Schadensabwehr-Teilfenster 21.2.–31.3. ist als Maßgabe nur im notes erfasst; modelliert ist die ganzjährige Jungtauben-Jagdzeit.",
-      "§ 3 Abs. 1 Nr. 13: Höckerschwäne – abweichende Jagdzeit 1.11.–30.11. innerhalb der in der Anlage genannten Vogelschutzgebiete, nur zur Schadensabwehr. Räumliche Maßgabe; die allgemeine Zeit (1.11.–20.2.) entspricht dem Bund und wird vererbt.",
-      "§ 3 Abs. 1 Nrn. 14/15: Grau- und Kanadagänse – verlängerte Jagdzeit 16.7.–30.11. innerhalb der in der Anlage genannten Vogelschutzgebiete. Räumliche Maßgabe zusätzlich zur allgemeinen Landeszeit.",
+      "§ 3 Abs. 1 Nr. 13: Höckerschwäne – verkürzte Jagdzeit 1.11.–30.11. in den Vogelschutzgebieten der Anlage. Räumliche Maßgabe, in conditionNotes erfasst.",
+      "§ 3 Abs. 1 Nrn. 14/15: Grau- und Kanadagänse – in den Vogelschutzgebieten der Anlage verkürzte Jagdzeit 16.7.–30.11. (statt bis 15.2.). Räumliche Maßgabe, nur in notes erfasst.",
       "§§ 1, 4, 5: sachliche Verbote/Erleichterungen, Schwarzwild-Setzzeit und ASP-Regelungen (§ 14d SchwPestV), Wildschaden-Schutzvorrichtungen. Keine Jagdzeiten."
+    ],
+    "urls": [
+      "https://ml.niedersachsen.de/download/179303",
+      "https://www.verkuendung-niedersachsen.de/api/ndsgvbl/2026/84/0/nds-gvbl-2026-84.pdf",
+      "https://www.verkuendung-niedersachsen.de/api/ndsmbl/2026/312/0/mbl-2026-312.pdf"
     ]
   },
   "seasons": [
@@ -65,10 +70,15 @@
       "notes": "DVO-NJagdG § 2: Elstern 1. August bis 28. Februar. Landesrechtlich jagdbare Art."
     },
     {
-      "key": "nilgans",
+      "key": "nilgans/adult",
       "type": "range",
-      "periods": [{ "start": "07-16", "end": "01-15" }],
-      "notes": "DVO-NJagdG § 2: Nilgänse 16. Juli bis 15. Januar. Landesrechtlich jagdbare Art."
+      "periods": [{ "start": "07-16", "end": "01-31" }],
+      "notes": "DVO-NJagdG § 2 Nr. 7 (Fassung der VO vom 5. Oktober 2026): Nilgänse 16. Juli bis 31. Januar. Landesrechtlich jagdbare Art."
+    },
+    {
+      "key": "nilgans/juvenil",
+      "type": "year-round",
+      "notes": "DVO-NJagdG § 2 Nr. 7 (Fassung der VO vom 5. Oktober 2026): 'jedoch für Jungnilgänse ganzjährig'. Landesrechtlich jagdbare Art."
     },
 
     {
@@ -235,14 +245,14 @@
     {
       "key": "graugans",
       "type": "range",
-      "periods": [{ "start": "07-16", "end": "01-15" }],
-      "notes": "DVO-NJagdG § 3 Abs. 1 Nr. 14: Graugänse 16. Juli bis 15. Januar. In den Vogelschutzgebieten der Anlage bis 30. November (siehe source.deferred)."
+      "periods": [{ "start": "07-16", "end": "02-15" }],
+      "notes": "DVO-NJagdG § 3 Abs. 1 Nr. 14 (Fassung der VO vom 5. Oktober 2026): Graugänse 16. Juli bis 15. Februar. In den Vogelschutzgebieten der Anlage nur 16. Juli bis 30. November (siehe source.deferred)."
     },
     {
       "key": "kanadagans",
       "type": "range",
-      "periods": [{ "start": "07-16", "end": "01-15" }],
-      "notes": "DVO-NJagdG § 3 Abs. 1 Nr. 15: Kanadagänse 16. Juli bis 15. Januar. In den Vogelschutzgebieten der Anlage bis 30. November (siehe source.deferred)."
+      "periods": [{ "start": "07-16", "end": "02-15" }],
+      "notes": "DVO-NJagdG § 3 Abs. 1 Nr. 15 (Fassung der VO vom 5. Oktober 2026): Kanadagänse 16. Juli bis 15. Februar. In den Vogelschutzgebieten der Anlage nur 16. Juli bis 30. November (siehe source.deferred)."
     },
     {
       "key": "nonnengans",
@@ -333,6 +343,27 @@
       "key": "heringsmoewe",
       "type": "closed",
       "notes": "DVO-NJagdG § 3 Abs. 2 Nr. 5: 'Lach-, Sturm-, Mantel- und Heringsmöwen' – keine Jagdzeit, ganzjährig geschont (Bund hätte 1. Oktober bis 10. Februar)."
+    },
+    {
+      "key": "hoeckerschwan",
+      "type": "range",
+      "periods": [{ "start": "11-01", "end": "02-20" }],
+      "conditional": true,
+      "conditionNotes": "Nur zur Schadensabwehr und nur auf Höckerschwäne, die in Trupps auf Ackerland oder Neueinsaaten von Grünland einfallen. In den Vogelschutzgebieten der Anlage nur 1. bis 30. November.",
+      "notes": "DVO-NJagdG § 3 Abs. 1 Nr. 13: Höckerschwäne 1. November bis 20. Februar, in den Vogelschutzgebieten der Anlage 1. bis 30. November, 'jeweils mit der Maßgabe, dass die Jagd nur zur Schadensabwehr' ausgeübt werden darf. Zeit wie Bund, aber mit Maßgabe."
+    },
+    {
+      "key": "wolf",
+      "type": "range",
+      "periods": [{ "start": "07-01", "end": "02-28" }],
+      "conditional": true,
+      "conditionNotes": "Keine allgemeine Jagdzeit. Nur als Schnellabschuss nach festgestelltem Nutztierriss (Wölfe jeden Alters, 1. Juli bis Ende Februar) oder in einem behördlich festgelegten Interventionsgebiet (Jungwölfe 1. Juli bis Ende Februar, übrige Wölfe 1. November bis Ende Februar); jeweils nur nach Maßgabe des Managementplans und bis zur Bekanntgabe des Jagdendes.",
+      "notes": "DVO-NJagdG § 3 Abs. 3 (eingefügt durch VO vom 5. Oktober 2026, Nds. GVBl. 2026 Nr. 84), abweichend von § 22d Abs. 2 Satz 4 BJagdG; Managementplan: Allgemeinverfügung vom 29. Juni 2026 (Nds. MBl. 2026 Nr. 312). Gesetzestext: 'bis zum Ablauf des Monats Februar'."
+    },
+    {
+      "key": "goldschakal",
+      "type": "closed",
+      "notes": "NJagdG § 5 Satz 1 Nr. 5: Goldschakal unterliegt nach Landesrecht dem Jagdrecht; die DVO-NJagdG setzt keine Jagdzeit fest → ganzjährig zu verschonen (§ 22 Abs. 2 Satz 1 BJagdG)."
     }
   ]
 }

@@ -2,18 +2,22 @@
   "state": "TH",
   "name": "Thüringen",
   "source": {
-    "regulation": "Thüringer Verordnung über die Bestimmung weiterer Tierarten, die dem Jagdrecht unterliegen, und über die Jagdzeiten (Thüringer Jagdzeitenverordnung – ThürJZVO) vom 8. Juni 1999, § 1 i.d.F. vom 31.10.2019, §§ 2/3 i.d.F. vom 31.08.2013",
-    "asOf": "2026-06-01",
-    "note": "Nur Abweichungen vom Bund. § 1 = nach Landesrecht jagdbare Arten und Arten ohne Schonzeit; § 2 Nr. 1 = abweichende Jagdzeiten; § 2 Nr. 2 = keine Jagdzeiten (ganzjährig geschont). Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. WICHTIG: Der amtliche Volltext auf landesrecht.thueringen.de ist eine JavaScript-Anwendung (juris recherche3) und war maschinell nicht abrufbar (security_wrongDomain); diese Einträge stammen aus einer juristischen Volltext-Reproduktion (lexsoft.de) und wurden gegen schonzeiten.de, waidwissen.com und jagdlehrling.de geprüft. Bei Widersprüchen wurde der Eintrag NICHT geraten, sondern unter source.deferred vermerkt. Nicht genannte Arten (Sikawild, Gamswild, Steinmarder, Stockente, Lachmöwe, Bläss-/Saatgans u. a.) folgen der Bundesjagdzeit; Sikawild kommt in § 2 nicht vor.",
+    "regulation": "Thüringer Verordnung über die Bestimmung weiterer Tierarten, die dem Jagdrecht unterliegen, und über die Jagdzeiten (Thüringer Jagdzeitenverordnung – ThürJZVO) vom 8. Juni 1999 (GVBl. S. 381), zuletzt geändert durch Art. 3 des Gesetzes vom 16. Oktober 2019 (GVBl. S. 435, 445)",
+    "asOf": "2026-12-17",
+    "note": "Nur Abweichungen vom Bund. § 1 = nach Landesrecht jagdbare Arten und Arten ohne Schonzeit; § 2 Nr. 1 = abweichende Jagdzeiten; § 2 Nr. 2 = keine Jagdzeiten (ganzjährig geschont). Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. Quellenlage: am 17.12.2026 gegen die amtlichen GVBl.-Ausgaben (Landtag, ParlDok) geprüft, konsolidiert aus Stammverordnung und Änderungen; die konsolidierte Fassung auf landesrecht.thueringen.de war nicht maschinell abrufbar. Nicht genannte Arten (Sikawild, Gamswild, Steinmarder, Stockente, Lachmöwe, Bläss-/Saatgans u. a.) folgen der Bundesjagdzeit; Sikawild kommt in § 2 nicht vor.",
     "deferred": [
-      "§ 2 Nr. 1 a) Rotwild Schmaltiere: QUELLENKONFLIKT. Die juristische Reproduktion (lexsoft.de) gruppiert 'Alttiere, Kälber, Schmaltiere' auf 1. August bis 15. Januar; drei Jagd-Portale (schonzeiten.de, waidwissen.com, jagdlehrling.de) gruppieren 'Schmaltiere' dagegen mit 'Hirsche 1-jährig' auf 16. Juni bis 15. Januar. Nicht aufgelöst -> rotwild/schmaltier wurde NICHT abweichend modelliert und erbt vorerst die Bundeszeit (1. Juni bis 31. Januar). MUSS am amtlichen Text geprüft werden.",
-      "§ 2 Nr. 1 e) Schwarzwild: QUELLENKONFLIKT + Modell-Lücke. lexsoft.de nennt nur 'Bachen 2-jährig und älter' (1. Juli bis 31. Januar) und 'Keiler 2-jährig und älter' (ganzjährig); die Jagd-Portale geben pauschal 'ganzjährig' an. Die Taxonomie kennt für schwarzwild keine Klassen-Atome (Keiler/Bachen/Überläufer/Frischlinge), eine Bachen/Keiler-Aufteilung ist daher derzeit nicht abbildbar. Nicht modelliert -> Schwarzwild erbt die Bundeszeit (ganzjährig). MUSS geprüft werden, ob Thüringen tatsächlich eine eingeschränkte Schwarzwild-Regelung (Bachen-Schonung) hat.",
+      "§ 2 Nr. 1 e) Schwarzwild: 'Bachen 2-jährig und älter' 1. Juli bis 31. Januar, Keiler ganzjährig. Die ThürASBVO vom 17.04.2018 (GVBl. S. 225, verlängert durch VO vom 05.03.2024, GVBl. S. 23) hebt die Bachen-Schonzeit außerhalb befriedeter Bezirke bis 31. März 2027 auf; bis dahin gilt ganzjährig (= Bund). AB 1. APRIL 2027 ist ohne Verlängerung eine Schonzeit für ältere Bachen zu modellieren (keine Klassen-Atome vorhanden).",
+      "ThürVSRVO vom 10.03.2022 (GVBl. S. 189), befristet bis 31. März 2027: Schonzeitende für Böcke und Schmalrehe auf den 31. März vorverlegt, also Jagd ab 1. April, insbesondere in geschädigten Waldgebieten. Ohne Verlängerung öffnet sie keinen weiteren April; daher nicht modelliert.",
+      "Entwurf (nicht verkündet bis GVBl. 11/2026 vom 27.11.2026): Vierte Verordnung zur Änderung der ThürJZVO (u. a. Rehwild ab 1. April, Graugans, Goldschakal, Wolf). Vor dem 1. April 2027 erneut prüfen.",
       "§ 2 Nr. 1 c) Rehböcke durch Gesellschaftsjagd 16. Oktober bis 15. Januar: gestapeltes Zusatzfenster über der regulären Bockzeit (1. Mai bis 15. Oktober). Das Modell kennt kein zweites, an eine Jagdart gebundenes Sonderfenster -> nur reguläre Bockzeit modelliert (entspricht dem Bund, daher kein Delta).",
-      "ThürVSRVO (Thüringer Verordnung zur Verkürzung der Schonzeit für Rehböcke und Schmalrehe) vom 10.03.2022, befristet bis 31.03.2027: Böcke und Schmalrehe dürfen abweichend bereits ab 1. Mai zur Wildschadensabwehr in Schadflächen bejagt werden. Befristete Sonder-/Maßgaberegelung -> nicht modelliert.",
-      "§ 2 Nr. 1 d) Muffelwild Widder 1. August bis 31. März: die ThürJZVO trennt 'Schafe/Schmalschafe/Lämmer' (1.8.–15.1.) von 'Widder' (1.8.–31.3.). Die Taxonomie-Atome (jaehrling/adult) decken diese Schaf-/Widder-Trennung nicht sauber ab; modelliert ist die allgemeine Muffel-Zeit 1.8.–15.1. (auf die ganze Art), das verlängerte Widder-Fenster bis 31.3. ist NICHT abgebildet. MUSS geprüft werden.",
-      "Graureiher: in § 2 ThürJZVO nicht als Jagdzeit geführt; nach § 33a ThJG nur eingeschränkt (im Umkreis von 100 m um Gewässer, bei erheblichen Schäden) bejagbar. Jagd-Portale nennen 1.8.–31.1.; mangels Bestätigung im amtlichen § 2 nicht modelliert -> Graureiher bleibt auf der Bundesregelung (geschont).",
+      "§ 2 Nr. 1 d) Muffelwild Widder 1. August bis 31. März: die ThürJZVO trennt 'Schafe/Schmalschafe/Lämmer' (1.8.–15.1.) von 'Widder' (1.8.–31.3.). Die Taxonomie-Atome (jaehrling/adult) decken diese Schaf-/Widder-Trennung nicht sauber ab; modelliert ist die allgemeine Muffel-Zeit 1.8.–15.1. (auf die ganze Art), das verlängerte Widder-Fenster bis 31.3. ist NICHT abgebildet.",
       "Kormoran (ThürKormVO vom 09.12.2008): Tötung nur zur Abwehr fischereiwirtschaftlicher Schäden, räumlich beschränkt. Sonderregelung außerhalb der ThürJZVO-Jagdzeiten; nicht modelliert.",
       "§ 1 Abs. 4: Verbot der Veräußerung erlegter Rabenkrähen/Elstern; sachliches Verbot, keine Jagdzeit."
+    ],
+    "urls": [
+      "https://parldok.thueringer-landtag.de/ParlDok/dokument/18071",
+      "https://parldok.thueringer-landtag.de/ParlDok/dokument/49815",
+      "https://parldok.thueringer-landtag.de/ParlDok/dokument/72572"
     ]
   },
   "seasons": [
@@ -59,13 +63,19 @@
       "key": "rotwild/kalb",
       "type": "range",
       "periods": [{ "start": "08-01", "end": "01-15" }],
-      "notes": "ThürJZVO § 2 Nr. 1 a): Rotwild 'Alttiere, Kälber, Schmaltiere' 1. August bis 15. Januar (Bund: Kälber bis 28. Februar)."
+      "notes": "ThürJZVO § 2 Nr. 1 a): Rotwild 'Alttiere, Kälber' 1. August bis 15. Januar (Bund: Kälber bis 28. Februar)."
     },
     {
       "key": "rotwild/alttier",
       "type": "range",
       "periods": [{ "start": "08-01", "end": "01-15" }],
-      "notes": "ThürJZVO § 2 Nr. 1 a): Rotwild 'Alttiere, Kälber, Schmaltiere' 1. August bis 15. Januar (Bund: bis 31. Januar)."
+      "notes": "ThürJZVO § 2 Nr. 1 a): Rotwild 'Alttiere, Kälber' 1. August bis 15. Januar (Bund: bis 31. Januar)."
+    },
+    {
+      "key": "rotwild/schmaltier",
+      "type": "range",
+      "periods": [{ "start": "06-16", "end": "01-15" }],
+      "notes": "ThürJZVO § 2 Nr. 1 a): Rotwild 'Schmaltiere, Hirsche 1-jährig vom 16. Juni bis 15. Januar' (Bund: 1. Juni bis 31. Januar)."
     },
     {
       "key": "rotwild/schmalspiesser",
@@ -77,7 +87,7 @@
       "key": "rotwild/hirsch",
       "type": "range",
       "periods": [{ "start": "08-01", "end": "01-15" }],
-      "notes": "ThürJZVO § 2 Nr. 1 a): Rotwild 'Hirsche 2-jährig und älter' 1. August bis 15. Januar (Bund: bis 31. Januar). Hinweis: rotwild/schmaltier siehe source.deferred (Quellenkonflikt)."
+      "notes": "ThürJZVO § 2 Nr. 1 a): Rotwild 'Hirsche 2-jährig und älter' 1. August bis 15. Januar (Bund: bis 31. Januar)."
     },
 
     {
@@ -127,7 +137,7 @@
       "key": "reh/schmalreh",
       "type": "range",
       "periods": [{ "start": "05-01", "end": "01-15" }],
-      "notes": "ThürJZVO § 2 Nr. 1 c): Rehwild 'Schmalrehe' 1. Mai bis 15. Januar (Bund: bis 31. Januar). ThürVSRVO erlaubt befristet bereits ab 1. Mai zur Schadensabwehr (siehe source.deferred)."
+      "notes": "ThürJZVO § 2 Nr. 1 c): Rehwild 'Schmalrehe' 1. Mai bis 15. Januar (Bund: bis 31. Januar). ThürVSRVO verkürzt die Schonzeit befristet auf den 31. März (siehe source.deferred)."
     },
 
     {
@@ -273,6 +283,14 @@
       "key": "heringsmoewe",
       "type": "closed",
       "notes": "ThürJZVO § 2 Nr. 2: 'Sturm-, Silber-, Mantel- und Heringsmöwen' – keine Jagdzeit, ganzjährig geschont (Bund hätte 1. Oktober bis 10. Februar)."
+    },
+    {
+      "key": "graureiher",
+      "type": "range",
+      "periods": [{ "start": "08-01", "end": "01-31" }],
+      "conditional": true,
+      "conditionNotes": "Nur an Gewässern im Umkreis von 100 m aufgrund schwerer Schädigung der Landeskultur; nicht in EU-Vogelschutzgebieten, Naturschutzgebieten und Nationalparken (§ 33a ThJG).",
+      "notes": "§ 33a Abs. 1 ThJG: Jagd auf Graureiher 'in der Zeit vom 1. August bis 31. Januar an Gewässern in einem Umkreis von 100 Metern aufgrund schwerer Schädigung der Landeskultur' (Bund: keine Jagdzeit)."
     }
   ]
 }

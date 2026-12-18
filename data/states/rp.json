@@ -3,14 +3,18 @@
   "name": "Rheinland-Pfalz",
   "source": {
     "regulation": "Landesjagdverordnung Rheinland-Pfalz (LJVO) vom 25. Juli 2013 (GVBl. S. 282), zuletzt geändert durch Verordnung vom 8. März 2021 (GVBl. S. 156); § 42 i. V. m. Anlage (zu § 6 Abs. 1) Landesjagdgesetz Rheinland-Pfalz (LJG) vom 9. Juli 2010 (GVBl. S. 149)",
-    "asOf": "2026-06-01",
+    "asOf": "2026-12-17",
     "note": "Nur Abweichungen vom Bund. § 42 Abs. 1 LJVO zählt abschließend die bejagbaren Arten samt Jagdzeit auf ('darf die Jagd ausgeübt werden auf'). Arten der LJG-Anlage (dem Jagdrecht unterliegend) ohne Nennung in § 42 Abs. 1 haben keine Landes-Jagdzeit und sind als type 'closed' (ganzjährig geschont) geführt. Bundesarten, die in der RP-LJG-Anlage gar nicht mehr aufgeführt sind (Gamswild, Mauswiesel), unterliegen in RP keiner Jagdzeit und sind ebenfalls 'closed'. § 42 Abs. 3: Jungtiere von Marderhund/Waschbär ganzjährig, juvenile Nilgänse ganzjährig außerhalb von Vogelschutzgebieten, Jungfüchse/-dachse im gebotenen Umfang ganzjährig. Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. Nicht abweichende Arten (Schwarzwild, Wildkaninchen, Hermelin, Graugans, Kanadagans, Stockente, Waldschnepfe, Fasan u. a.) folgen der Bundeszeit.",
     "deferred": [
       "§ 42 Abs. 4 Satz 2 LJVO: Ringeltauben (Alttauben) – die untere Jagdbehörde kann die Bejagung im Monat Oktober für bestimmte Gebiete/Jagdbezirke genehmigen. Gestapeltes Sonderregime über die geerbte Bundes-Kernzeit (1.11.–20.2.); nicht abbildbar.",
       "§ 42 Abs. 5 LJVO: Grau-, Kanada- und Nilgänse – vom 1.9. bis 31.10. Bejagung auf gefährdeten landwirtschaftlichen Kulturen im zur Schadensabwehr notwendigen Umfang. Zusätzliches Schadensabwehr-Fenster über die geerbte/abweichende Kernzeit; nicht abbildbar.",
       "§ 42 Abs. 2 LJVO: Die untere Jagdbehörde kann gebietsweise Schonzeiten für Schwarzwild und Wildkaninchen vorgeben (Tierseuchen-/Wildschadenslage). Räumlich-behördliche Maßgabe; die allgemeine Ganzjahres-Jagdzeit entspricht dem Bund und wird vererbt.",
-      "§ 42 Abs. 3 Satz 1 LJVO: juvenile Nilgänse ganzjährig nur außerhalb von Vogelschutzgebieten – die räumliche Maßgabe ist nur im notes erfasst; modelliert ist die ganzjährige Jungtier-Jagdzeit.",
-      "§ 32 Abs. 4 LJG: Schutz der zur Aufzucht notwendigen Elterntiere in Brut-/Setz-/Aufzuchtzeiten (auch bei Arten ohne Schonzeit). Allgemeine Maßgabe, keine artbezogene Jagdzeit."
+      "§ 32 Abs. 4 LJG: Schutz der zur Aufzucht notwendigen Elterntiere in Brut-/Setz-/Aufzuchtzeiten (auch bei Arten ohne Schonzeit). Allgemeine Maßgabe, keine artbezogene Jagdzeit.",
+      "ACHTUNG – Außerkrafttreten: Das neue Landesjagdgesetz vom 9. Juli 2025 (GVBl. 2025 Nr. 11 S. 275) tritt am 1. April 2027 in Kraft (§ 58) und hebt LJG 2010 und LJVO 2013 auf (§ 57), also auch § 42. Die neue LJVO ist am 17.12.2026 noch nicht verkündet (nur Entwurf). RP muss vor dem 1. April 2027 neu importiert werden."
+    ],
+    "urls": [
+      "https://gvbl.rlp.de/fileadmin/gvbl/2013/GVBl._Nr._13_vom_20.08.2013.pdf",
+      "https://verkuendung.rlp.de"
     ]
   },
   "seasons": [
@@ -121,7 +125,14 @@
       "key": "fuchs/adult",
       "type": "range",
       "periods": [{ "start": "08-01", "end": "02-28" }],
-      "notes": "LJVO § 42 Abs. 1 Nr. 9: Füchse 1. August bis 28. Februar (Bund: ganzjährig). Jungfüchse: § 42 Abs. 3 ganzjährig im zur Vermeidung von Tierseuchen/Schäden gebotenen Umfang → Bundeszeit (ganzjährig) bleibt erhalten."
+      "notes": "LJVO § 42 Abs. 1 Nr. 9: Füchse 1. August bis 28. Februar (Bund: ganzjährig). Jungfüchse siehe fuchs/jung."
+    },
+    {
+      "key": "fuchs/jung",
+      "type": "year-round",
+      "conditional": true,
+      "conditionNotes": "Nur in dem zur Vermeidung von Tierseuchen gebotenen Umfang (§ 42 Abs. 3 Satz 2 LJVO).",
+      "notes": "LJVO § 42 Abs. 3 Satz 2: 'Jungtiere von Fuchs und Dachs dürfen in dem zur Vermeidung von Tierseuchen oder Schäden in der Landwirtschaft (gilt für den Dachs) gebotenen Umfang ganzjährig bejagt werden.'"
     },
 
     {
@@ -152,7 +163,9 @@
     {
       "key": "dachs/juvenil",
       "type": "year-round",
-      "notes": "LJVO § 42 Abs. 3 Satz 2: Jungdachse im zur Vermeidung von Tierseuchen/Schäden in der Landwirtschaft gebotenen Umfang ganzjährig bejagbar, vorbehaltlich § 22 Abs. 4 BJagdG."
+      "conditional": true,
+      "conditionNotes": "Nur in dem zur Vermeidung von Tierseuchen oder Schäden in der Landwirtschaft gebotenen Umfang (§ 42 Abs. 3 Satz 2 LJVO).",
+      "notes": "LJVO § 42 Abs. 3 Satz 2: Jungdachse im gebotenen Umfang ganzjährig bejagbar, vorbehaltlich § 22 Abs. 4 BJagdG."
     },
 
     {
@@ -189,14 +202,23 @@
     {
       "key": "ringeltaube/jung",
       "type": "year-round",
-      "notes": "LJVO § 42 Abs. 4 Satz 1: Juvenile Ringeltauben im zur Schadensabwehr notwendigen Umfang auf gefährdeten landwirtschaftlichen Kulturen ganzjährig bejagbar, vorbehaltlich § 22 Abs. 4 BJagdG. Alttauben folgen der Bundeszeit (1.11.–20.2.); Oktober-Sonderbejagung nur mit behördlicher Genehmigung (siehe source.deferred)."
+      "conditional": true,
+      "conditionNotes": "Nur im zur Schadensabwehr notwendigen Umfang auf gefährdeten landwirtschaftlichen Kulturen (§ 42 Abs. 4 Satz 1 LJVO).",
+      "notes": "LJVO § 42 Abs. 4 Satz 1: juvenile Ringeltauben ganzjährig mit Maßgabe, vorbehaltlich § 22 Abs. 4 BJagdG. Alttauben folgen der Bundeszeit (1.11.–20.2.); Oktober-Sonderbejagung nur mit behördlicher Genehmigung (siehe source.deferred)."
     },
 
     {
-      "key": "nilgans",
+      "key": "nilgans/adult",
       "type": "range",
       "periods": [{ "start": "11-01", "end": "01-15" }],
-      "notes": "LJVO § 42 Abs. 1 Nr. 19: 'Kanadagänse, Nilgänse' 1. November bis 15. Januar. Landesrechtlich jagdbare Art (LJG-Anlage). Juvenile Nilgänse: § 42 Abs. 3 ganzjährig außerhalb von Vogelschutzgebieten (siehe source.deferred). § 42 Abs. 5: zusätzlich 1.9.–31.10. zur Schadensabwehr (siehe source.deferred)."
+      "notes": "LJVO § 42 Abs. 1 Nr. 19: 'Kanadagänse, Nilgänse' 1. November bis 15. Januar. Landesrechtlich jagdbare Art (LJG-Anlage). § 42 Abs. 5: zusätzlich 1.9.–31.10. zur Schadensabwehr (siehe source.deferred)."
+    },
+    {
+      "key": "nilgans/juvenil",
+      "type": "year-round",
+      "conditional": true,
+      "conditionNotes": "Nur außerhalb von Vogelschutzgebieten (§ 42 Abs. 3 Satz 1 LJVO).",
+      "notes": "LJVO § 42 Abs. 3 Satz 1: juvenile Nilgänse außerhalb von Vogelschutzgebieten ganzjährig, vorbehaltlich § 22 Abs. 4 BJagdG."
     },
 
     {
