@@ -3,13 +3,18 @@
   "name": "Sachsen",
   "source": {
     "regulation": "Sächsische Jagdverordnung (SächsJagdVO) vom 27. August 2012 (SächsGVBl. S. 518), zuletzt geändert durch Artikel 2 der Verordnung vom 15. Mai 2019 (SächsGVBl. S. 332); rechtsbereinigt mit Stand 1. Oktober 2021",
-    "asOf": "2026-06-01",
+    "asOf": "2026-12-17",
     "note": "Nur Abweichungen vom Bund. § 3 = zusätzlich dem Jagdrecht unterliegende Arten (Marderhund, Mink, Sumpfbiber/Nutria, Waschbär, Wolf, Eichelhäher, Elster, Nebelkrähe, Nilgans, Rabenkrähe). § 4 Abs. 1 = Jagdzeiten im Freistaat Sachsen. § 4 Abs. 1 S. 2: die Bundes-Verordnung über die Jagdzeiten bleibt im Übrigen unberührt; S. 3: abweichende Bejagung nur für Dam-, Sika- und Rehwild, Dachse sowie Graugänse. Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. Nicht genannte Arten (Schwarzwild, Iltis, Hermelin, Steinmarder, Feldhase, Fuchs, Enten außer Krickente, Möwen, Tauben u. a.) folgen der Bundesjagdzeit. Rotwild Hirsche/Alttiere stehen nicht in § 4 und folgen dem Bund (= 1.8.–31.1.). Muffelwild außerhalb des Nationalparks folgt dem Bund (1.8.–31.1.); Schwarzwild ganzjährig = Bund.",
     "deferred": [
       "§ 4 Abs. 1 Nr. 2: Damwild im Gebiet des Nationalparks Sächsische Schweiz – abweichende Jagdzeit 1.1.–31.12. (ganzjährig). Räumlich begrenztes Sonderregime zusätzlich zur allgemeinen Damwild-Landeszeit (1.8.–31.1.); nicht abbildbar.",
       "§ 4 Abs. 1 Nr. 5: Muffelwild im Gebiet des Nationalparks Sächsische Schweiz – Jagdzeit 1.1.–31.12. (ganzjährig). Räumlich begrenzte Sonderregelung; allgemeines Muffelwild folgt dem Bund (1.8.–31.1.) und wird vererbt.",
       "§ 4 Abs. 3: Bestandessicherung – die obere Jagdbehörde kann per Bekanntmachung im Sächsischen Amtsblatt die Jagd auf einzelne Arten räumlich, zeitlich, nach Anzahl, Geschlecht oder Altersklasse innerhalb der Jagdzeit beschränken bzw. beenden. Verwaltungsakte, keine festen Jagdzeiten.",
-      "§ 3: Wölfe unterliegen dem Jagdrecht (Canis lupus), § 22 Abs. 2 SächsJagdG findet auf sie keine Anwendung; § 4 weist Wölfen keine Jagdzeit zu → ganzjährig geschont. Entspricht dem Bund (closed) und wird vererbt, daher kein eigener Eintrag."
+      "§ 3: Wölfe unterliegen dem Jagdrecht; § 4 weist ihnen keine Jagdzeit zu. Das Gesetz vom 16. September 2026 (SächsGVBl. S. 319, in Kraft seit 17. Oktober 2026) ermöglicht künftige Jagdzeiten per Verordnung, setzt aber selbst keine fest. Es gilt die Bundesregelung (§ 22d BJagdG), die vererbt wird."
+    ],
+    "urls": [
+      "https://www.revosax.sachsen.de/vorschrift/12563-Saechsische-Jagdverordnung",
+      "https://www.revosax.sachsen.de/vorschrift/21611",
+      "https://www.revosax.sachsen.de/vorschrift/21673"
     ]
   },
   "seasons": [
@@ -160,7 +165,7 @@
       "type": "range",
       "periods": [{ "start": "08-01", "end": "01-31" }],
       "conditional": true,
-      "conditionNotes": "Nur zur Abwehr fischereiwirtschaftlicher Schäden und nur im Umkreis von 200 m um bewirtschaftete Anlagen im Sinne des Sächsischen Fischereigesetzes (§ 4 Abs. 2 SächsJagdVO; Art. 9 RL 2009/147/EG).",
+      "conditionNotes": "Nur zur Abwehr fischereiwirtschaftlicher Schäden und nur im Umkreis von 200 m um bewirtschaftete Anlagen im Sinne des Sächsischen Fischereigesetzes (§ 4 Abs. 2 SächsJagdVO; Art. 9 RL 2009/147/EG). Jagdjahr 2026/27: nur 16. August 2026 bis 31. Januar 2027, landesweit höchstens 250 Stück (Bekanntmachung v. 22.06.2026, SächsABl. S. 620).",
       "notes": "SächsJagdVO § 4 Abs. 1 Nr. 12 i. V. m. Abs. 2: Graureiher 1. August bis 31. Januar mit räumlicher Maßgabe (Bund: keine Jagdzeit, ganzjährig geschont)."
     },
 

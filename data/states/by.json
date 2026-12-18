@@ -2,23 +2,45 @@
   "state": "BY",
   "name": "Bayern",
   "source": {
-    "regulation": "Verordnung zur Ausführung des Bayerischen Jagdgesetzes (AVBayJG), § 19 Jagdzeiten",
-    "asOf": "2026-06-01",
+    "regulation": "Verordnung zur Ausführung des Bayerischen Jagdgesetzes (AVBayJG) vom 1. März 1983 (GVBl. S. 51, BayRS 792-2-W), zuletzt geändert durch Verordnung vom 13. Oktober 2026 (GVBl. S. 621, in Kraft seit 31. Oktober 2026), §§ 18, 19",
+    "asOf": "2026-12-17",
     "note": "Nur Abweichungen vom Bund. § 19 BayAVJG nennt zwar alle Arten vollständig; identische Zeiten (z. B. Iltis, Enten-/Möwengruppe, Stockente, Wildtruthuhn, Waldschnepfe) werden hier weggelassen und aus data/federal.json übernommen. Keys referenzieren data/taxonomy.json.",
-    "deferred": "Drei additive Sonderregime sind noch nicht modelliert (es fehlt ein 'Regime'-Konzept im Schema): Ringeltauben-Schadensabwehr (Alttauben 21.2.–31.3. und 20.8.–31.10.; Jungtauben 21.2.–31.10.) und die Juli-Bejagung sitzender, juveniler Grau-/Kanadagänse (1.7.–31.7.). Grundjagdzeiten dieser Arten sind enthalten."
+    "deferred": "Drei additive Sonderregime sind noch nicht modelliert (es fehlt ein 'Regime'-Konzept im Schema): Ringeltauben-Schadensabwehr (Alttauben 21.2.–31.3. und 20.8.–31.10.; Jungtauben 21.2.–31.10.) und die Juli-Bejagung sitzender, juveniler Grau-/Kanadagänse (1.7.–31.7.). Grundjagdzeiten dieser Arten sind enthalten.",
+    "urls": [
+      "https://www.gesetze-bayern.de/Content/Document/BayAVJG-19",
+      "https://www.verkuendung-bayern.de/gvbl/2026-621/"
+    ]
   },
   "seasons": [
     {
       "key": "rotwild/kalb",
       "type": "range",
-      "periods": [{ "start": "08-01", "end": "01-31" }],
-      "notes": "AVBayJG § 19: Rotwild Kälber 1. August bis 31. Januar (Bund bis 28. Februar)."
+      "periods": [{ "start": "07-16", "end": "01-15" }],
+      "notes": "AVBayJG § 19 Abs. 1 Nr. 1 (Fassung ab 31.10.2026): Rotwild Kälber 16. Juli bis 15. Januar (Bund 1. August bis 28. Februar)."
+    },
+    {
+      "key": "rotwild/schmaltier",
+      "type": "range",
+      "periods": [{ "start": "05-01", "end": "01-15" }],
+      "notes": "AVBayJG § 19 Abs. 1 Nr. 1 (Fassung ab 31.10.2026): Rotwild Schmaltiere 1. Mai bis 15. Januar (Bund 1. Juni bis 31. Januar)."
+    },
+    {
+      "key": "rotwild/alttier",
+      "type": "range",
+      "periods": [{ "start": "07-16", "end": "01-15" }],
+      "notes": "AVBayJG § 19 Abs. 1 Nr. 1 (Fassung ab 31.10.2026): Rotwild Alttiere 16. Juli bis 15. Januar (Bund 1. August bis 31. Januar)."
     },
     {
       "key": "rotwild/schmalspiesser",
       "type": "range",
-      "periods": [{ "start": "06-01", "end": "01-31" }],
-      "notes": "AVBayJG § 19: Rotwild Schmalspießer 1. Juni bis 31. Januar (Bund bis 28. Februar)."
+      "periods": [{ "start": "05-01", "end": "01-15" }],
+      "notes": "AVBayJG § 19 Abs. 1 Nr. 1 (Fassung ab 31.10.2026): Rotwild Schmalspießer 1. Mai bis 15. Januar (Bund 1. Juni bis 28. Februar)."
+    },
+    {
+      "key": "rotwild/hirsch",
+      "type": "range",
+      "periods": [{ "start": "08-01", "end": "01-15" }],
+      "notes": "AVBayJG § 19 Abs. 1 Nr. 1 (Fassung ab 31.10.2026): Rotwild 'alle übrigen Hirsche' 1. August bis 15. Januar (Bund bis 31. Januar)."
     },
 
     {
@@ -149,8 +171,13 @@
       "key": "wolf",
       "type": "range",
       "conditional": true,
-      "conditionNotes": "Keine Kalenderjagdzeit. Jagd nur, soweit und solange eine naturschutzrechtliche Ausnahme oder Befreiung dies zulässt (Erlegungsbeschränkungen nach Abs. 4 Satz 3 gelten entsprechend).",
-      "notes": "AVBayJG § 19 Abs. 5: Bejagung nur unter naturschutzrechtlicher Ausnahme/Befreiung; keine feste Jagdzeit. Bund: ganzjährig geschont."
+      "conditionNotes": "Keine Kalenderjagdzeit. Jagd nur, soweit und solange eine naturschutzrechtliche Ausnahme oder Befreiung dies zulässt. Ein Managementplan nach § 22d Abs. 2 BJagdG lag für Bayern (Stand September 2026) nicht vor.",
+      "notes": "AVBayJG § 19 Abs. 5: 'Die Jagd darf auf Wölfe ausgeübt werden, soweit und solange eine naturschutzrechtliche Ausnahme oder Befreiung dies zulässt.' Verhältnis zu § 22d BJagdG (in Kraft seit 2. April 2026) ungeklärt."
+    },
+    {
+      "key": "goldschakal",
+      "type": "closed",
+      "notes": "AVBayJG § 18 Nr. 1.30: Goldschakal (Canis aureus) unterliegt seit 1. April 2026 dem Jagdrecht; § 19 setzt keine Jagdzeit fest – ganzjährig zu verschonen (§ 22 Abs. 2 Satz 1 BJagdG)."
     },
 
     {

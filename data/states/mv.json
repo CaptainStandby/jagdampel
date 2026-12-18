@@ -2,13 +2,18 @@
   "state": "MV",
   "name": "Mecklenburg-Vorpommern",
   "source": {
-    "regulation": "Verordnung zur Änderung der Jagdzeiten, zur Aufhebung von Schonzeiten und zum Erlass sachlicher Verbote (Jagdzeitenverordnung – JagdZVO M-V) vom 14. November 2008 (GVOBl. M-V 2008, 445)",
-    "asOf": "2026-06-01",
-    "note": "Nur Abweichungen vom Bund. § 1 setzt abweichende Jagdzeiten, § 2 hebt Jagdzeiten auf (ganzjährige Schonung). Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. Keys referenzieren data/taxonomy.json. Übriges Schalenwild (adulte Hirsche/Tiere/Widder), Schwarzwild, Fuchs, Enten u. a. nicht genannt → folgen der Bundesjagdzeit.",
+    "regulation": "Verordnung zur Änderung der Jagdzeiten, zur Aufhebung von Schonzeiten und zum Erlass sachlicher Verbote (Jagdzeitenverordnung – JagdZVO M-V) vom 14. November 2008 (GVOBl. M-V S. 445), zuletzt geändert durch Verordnung vom 4. März 2025 (GVOBl. M-V S. 154), gültig bis 31. März 2030",
+    "asOf": "2026-12-18",
+    "note": "Nur Abweichungen vom Bund. § 1 setzt abweichende Jagdzeiten, § 2 hebt Jagdzeiten auf (ganzjährige Schonung). Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. Keys referenzieren data/taxonomy.json. Übriges Schalenwild (adulte Hirsche/Tiere/Widder), Schwarzwild, Fuchs, Enten u. a. nicht genannt → folgen der Bundesjagdzeit. Quellenlage: alle Einträge gegen die amtliche konsolidierte Fassung geprüft (landesrecht-mv.de, abgerufen am 18.12.2026, 'Gesamtausgabe in der Gültigkeit vom 01.04.2025 bis 31.03.2030'). Spießente ist in § 2 nicht genannt und folgt der Bundesjagdzeit.",
     "deferred": [
-      "§ 1 Abs. 4: Wildschadensverhütungs-Jagdzeit auf Grau-, Bläss-, Saat- und Kanadagänse vom 15. September bis 31. Oktober – nur auf neu mit Raps, Wintergetreide oder Gartenbaupflanzen bestellten landwirtschaftlichen Kulturen einschließlich eines 100-Meter-Abstandes von der Kulturgrenze. Gestapelte Sonderregelung (eigenständige Saison zusätzlich zur Basisjagdzeit) mit räumlicher Maßgabe; vom Modell derzeit nicht abbildbar.",
       "§ 1 Abs. 3: Bejagung der für die Aufzucht notwendigen Elterntiere von Schwarzwild, Fuchs, Marderhund, Waschbär und Mink in den Setzzeiten bis zum Selbstständigwerden der Jungtiere in Küstenvogelbrutgebieten (Anlagen 1–26), abweichend von § 22 Abs. 4 S. 1 BJagdG. Keine Kalender-Jagdzeit (biologisch und räumlich definiert).",
-      "§ 1 Abs. 2: Elterntierregelung nach § 22 Abs. 4 S. 1 BJagdG bleibt unberührt (Definition Schwarzwild-Bachen mit gestreiften Frischlingen). Keine Saison, sondern Ausübungsbeschränkung."
+      "§ 1 Abs. 2: Elterntierregelung nach § 22 Abs. 4 S. 1 BJagdG bleibt unberührt (Definition Schwarzwild-Bachen mit gestreiften Frischlingen). Keine Saison, sondern Ausübungsbeschränkung.",
+      "§ 3 Abs. 1 Nr. 1: Das Jagdverbot auf 'jagdbare Wildgänse' an den Gewässern der Anlage 27 ist bei Grau-, Bläss-, Saat- und Kanadagans als conditionNotes erfasst. Ob es auch die Nilgans umfasst, sagt der Text nicht.",
+      "Saatgans: § 2 Nr. 4 hebt die Jagdzeit auf, § 1 Abs. 4 erlaubt die Jagd zur Wildschadensverhütung. Hier als Sonderregel gelesen, die neben der Aufhebung gilt."
+    ],
+    "urls": [
+      "https://www.landesrecht-mv.de/bsmv/",
+      "https://www.dokumentation.landtag-mv.de/parldok/dokument/71045"
     ]
   },
   "seasons": [
@@ -173,8 +178,39 @@
     },
     {
       "key": "saatgans",
-      "type": "closed",
-      "notes": "JagdZVO M-V § 2: Jagdzeit aufgehoben – ganzjährig geschont (Bund hätte 1. November bis 15. Januar). Hinweis: § 1 Abs. 4 eröffnet zusätzlich eine räumlich beschränkte Wildschadensverhütungs-Jagd (15.9.–31.10.) – siehe source.deferred."
+      "type": "range",
+      "periods": [{ "start": "09-15", "end": "10-31" }],
+      "conditional": true,
+      "conditionNotes": "15. September bis 31. Oktober nur zur Wildschadensverhütung auf neu mit Raps, Wintergetreide oder Gartenbaupflanzen bestellten Kulturen, einschließlich 100 m Abstand von der Kulturgrenze. Auf den in Anlage 27 der JagdZVO M-V genannten Gewässern und bis 400 m vom Ufer ist die Gänsejagd immer verboten.",
+      "notes": "JagdZVO M-V § 1 Abs. 4 (Wildschadensverhütung 15.9.–31.10.) und § 3 Abs. 1 Nr. 1 (Verbot an Gewässern); die allgemeine Jagdzeit ist nach § 2 Nr. 4 aufgehoben (Bund hätte 1. November bis 15. Januar)."
+    },
+    {
+      "key": "graugans",
+      "type": "range",
+      "periods": [
+        { "start": "08-01", "end": "08-31" },
+        { "start": "09-15", "end": "10-31" },
+        { "start": "11-01", "end": "01-15" }
+      ],
+      "conditional": true,
+      "conditionNotes": "15. September bis 31. Oktober nur zur Wildschadensverhütung auf neu mit Raps, Wintergetreide oder Gartenbaupflanzen bestellten Kulturen, einschließlich 100 m Abstand von der Kulturgrenze. Auf den in Anlage 27 der JagdZVO M-V genannten Gewässern und bis 400 m vom Ufer ist die Gänsejagd immer verboten.",
+      "notes": "JagdZVO M-V § 1 Abs. 4 (Wildschadensverhütung 15.9.–31.10.) und § 3 Abs. 1 Nr. 1 (Verbot an Gewässern); übrige Zeiten nach Bundesrecht."
+    },
+    {
+      "key": "blaessgans",
+      "type": "range",
+      "periods": [{ "start": "09-15", "end": "01-15" }],
+      "conditional": true,
+      "conditionNotes": "15. September bis 31. Oktober nur zur Wildschadensverhütung auf neu mit Raps, Wintergetreide oder Gartenbaupflanzen bestellten Kulturen, einschließlich 100 m Abstand von der Kulturgrenze. Auf den in Anlage 27 der JagdZVO M-V genannten Gewässern und bis 400 m vom Ufer ist die Gänsejagd immer verboten.",
+      "notes": "JagdZVO M-V § 1 Abs. 4 (Wildschadensverhütung 15.9.–31.10.) und § 3 Abs. 1 Nr. 1 (Verbot an Gewässern); ab 1. November Bundesjagdzeit."
+    },
+    {
+      "key": "kanadagans",
+      "type": "range",
+      "periods": [{ "start": "09-15", "end": "01-15" }],
+      "conditional": true,
+      "conditionNotes": "15. September bis 31. Oktober nur zur Wildschadensverhütung auf neu mit Raps, Wintergetreide oder Gartenbaupflanzen bestellten Kulturen, einschließlich 100 m Abstand von der Kulturgrenze. Auf den in Anlage 27 der JagdZVO M-V genannten Gewässern und bis 400 m vom Ufer ist die Gänsejagd immer verboten.",
+      "notes": "JagdZVO M-V § 1 Abs. 4 (Wildschadensverhütung 15.9.–31.10.) und § 3 Abs. 1 Nr. 1 (Verbot an Gewässern); ab 1. November Bundesjagdzeit."
     },
     {
       "key": "bergente",
