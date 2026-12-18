@@ -2,9 +2,15 @@
   "state": "SH",
   "name": "Schleswig-Holstein",
   "source": {
-    "regulation": "Landesverordnung über jagdbare Tierarten und über die Jagdzeiten (Schleswig-Holstein), vom 6. März 2019, § 2 zuletzt geändert durch Art. 1 Ges. v. 16.07.2024 (GVOBl. S. 681)",
-    "asOf": "2026-06-01",
-    "note": "Nur Abweichungen vom Bund. Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. Keys referenzieren data/taxonomy.json."
+    "regulation": "Landesverordnung über jagdbare Tierarten und über die Jagdzeiten (Schleswig-Holstein) vom 6. März 2019 (GVOBl. S. 59), zuletzt geändert durch Landesverordnung vom 16. Juli 2024 (GVOBl. S. 681); ergänzt um die Landesverordnung über die Festsetzung einer Jagdzeit für Graureiher vom 1. September 1978 (GVOBl. S. 299, geändert durch LVO vom 20. März 1991, GVOBl. S. 241)",
+    "asOf": "2026-12-18",
+    "note": "Nur Abweichungen vom Bund. Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. Keys referenzieren data/taxonomy.json. Quellenlage: alle Einträge gegen die amtlichen konsolidierten Fassungen beider Verordnungen geprüft ('Zum 18.12.2026 aktuellste verfügbare Fassung der Gesamtausgabe').",
+    "deferred": "TODO: Der Gesetzentwurf Drs. 20/4717 (18.08.2026; Vorlage: Unterrichtung 20/366) passt LJagdG und diese Verordnung an § 22d BJagdG an und würde das Jagdverbot auf Wölfe sowie den Elterntierschutz bei Nutria streichen. In der amtlichen konsolidierten Fassung vom 18.12.2026 ist er nicht enthalten. Nach Verkündung den Eintrag 'wolf' anpassen. Pfeifente: In Nordfriesland, Dithmarschen, Steinburg, Pinneberg und auf Fehmarn ist die Jagd zur Schadensabwehr auf Ackerkulturen auch nachts erlaubt (§ 2 Abs. 1); nicht modelliert, da keine Jagdzeit.",
+    "urls": [
+      "https://www.verkuendungsportal.schleswig-holstein.de",
+      "https://gesetze-rechtsprechung.sh.juris.de/jportal/?aiz=true&max=true&psml=bsshoprod.psml&quelle=jlink&query=GraureiherJagdZV+SH",
+      "https://www.landtag.ltsh.de/infothek/wahl20/unterrichtungen/00300/unterrichtung-20-00366.pdf"
+    ]
   },
   "seasons": [
     {
@@ -179,8 +185,8 @@
       "type": "range",
       "periods": [{ "start": "10-01", "end": "02-28" }],
       "conditional": true,
-      "conditionNotes": "Nur zur Vergrämung außerhalb von europäischen Vogelschutzgebieten und nur zur Schadensabwehr auf gefährdeten Acker- und Grünlandkulturen, mit weiteren Maßgaben (sachverständige Feststellung; gesonderte Streckenlisten für die Jagdjahre 2024/2025 und 2025/2026).",
-      "notes": "SH § 2 Abs. 1: 1. Oktober bis 28. Februar mit Maßgabe (Weißwangengans). Landesrechtlich jagdbare Art (§ 1). Befristete Streckenlisten-Regelung – nach Jagdjahr 2025/2026 prüfen."
+      "conditionNotes": "Nur zur Vergrämung außerhalb von europäischen Vogelschutzgebieten und nur zur Schadensabwehr auf gefährdeten Acker- und Grünlandkulturen, mit weiteren Maßgaben (u. a. bei Grünland außerhalb der Gänserastplatzkulisse vorherige Feststellung durch einen anerkannten Sachverständigen, innerhalb der Kulisse glaubhafte Dokumentation des Schadens; nur auf Flächen, deren Bewirtschaftende sich nicht vertraglich zur Duldung von Gänsen verpflichtet haben).",
+      "notes": "SH § 2 Abs. 1: 1. Oktober bis 28. Februar mit Maßgabe (Weißwangengans). Landesrechtlich jagdbare Art (§ 1). Die Jagdzeit ist unbefristet; nur die gesonderte Streckenlistenpflicht galt für 2024/2025 und 2025/2026."
     },
     {
       "key": "nutria",
@@ -302,6 +308,19 @@
       "key": "elster",
       "type": "closed",
       "notes": "SH § 2 Abs. 2: ganzjährig geschont. Landesrechtlich gelistet, keine Jagdzeit."
+    },
+    {
+      "key": "wolf",
+      "type": "closed",
+      "notes": "SH § 2 Abs. 2 (Fassung G v. 9. Januar 2024): auf 'Elstern und Wölfe' darf die Jagd nicht ausgeübt werden. Verhältnis zum jüngeren § 22d BJagdG (in Kraft seit 2. April 2026) ungeklärt."
+    },
+    {
+      "key": "graureiher",
+      "type": "range",
+      "periods": [{ "start": "08-01", "end": "10-31" }],
+      "conditional": true,
+      "conditionNotes": "Nur durch den Jagdausübungsberechtigten im Umkreis von 200 m um Fischteiche einer anerkannten Fischzuchtanlage, an der die oberste Jagdbehörde die Notwendigkeit der Jagdausübung anerkannt hat. Nur mit deren Genehmigung: mehr als acht Graureiher jährlich, Abschuss außerhalb dieser Zeit oder an fließenden Salmonidengewässern.",
+      "notes": "Landesverordnung über die Festsetzung einer Jagdzeit für Graureiher vom 1. September 1978 (GVOBl. S. 299), §§ 1, 2 (Bund: keine Jagdzeit)."
     }
   ]
 }

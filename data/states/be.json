@@ -3,10 +3,16 @@
   "name": "Berlin",
   "source": {
     "regulation": "Verordnung über jagdbare Tierarten und Jagdzeiten (JagdA/ZV BE 2007) vom 21. Februar 2007 (GVBl. S. 114), zuletzt geändert durch die Dritte Verordnung zur Änderung vom 22. August 2025 (GVBl. S. 437)",
-    "asOf": "2026-06-01",
-    "note": "Nur Abweichungen vom Bund. § 2 setzt für einige Arten eigene Jagdzeiten, § 3 hebt für eine Reihe von Arten die Bundesjagdzeiten auf (ganzjährige Schonzeit). Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. Keys referenzieren data/taxonomy.json. Nicht genannte Arten (Rotwild, Damwild, Sikawild, Schwarzwild, übrige Federwild- und Schalenwildklassen u. a.) folgen der Bundesjagdzeit. WICHTIG: § 3 wurde durch VG Berlin, Urteil v. 27.03.2008 – 1 A 193.07 für Steinmarder, Blässhuhn, Ringeltaube und Stockente für nichtig erklärt; diese vier folgen daher wieder der Bundesjagdzeit (hier weggelassen). Die konsolidierte Fassung (Stand 08.09.2025) spiegelt das bereits wider ('alle Enten außer Stockente'). Zugang: gesetze.berlin.de ist eine juris-SPA und nicht direkt abrufbar; Text aus umwelt-online (konsolidierte Fassung) + Parlaments-Drucksache vo19-280 (Änderung 2025) + Urteilstext. Hinweis: schonzeiten.de (Stand 1.6.2026) führt die § 3-geschonten Arten fälschlich als bejagbar und Nutria/Waschbär noch mit 01.10.–31.01.; widersprochen zugunsten der amtlichen VO.",
+    "asOf": "2026-12-18",
+    "note": "Nur Abweichungen vom Bund. § 2 setzt für einige Arten eigene Jagdzeiten, § 3 hebt für eine Reihe von Arten die Bundesjagdzeiten auf (ganzjährige Schonzeit). Effektive Jagdzeiten = data/federal.json überlagert mit diesen Einträgen via mergeSeasons. Keys referenzieren data/taxonomy.json. Nicht genannte Arten (Rotwild, Damwild, Sikawild, Schwarzwild, übrige Federwild- und Schalenwildklassen u. a.) folgen der Bundesjagdzeit. § 3 nennt Steinmarder, Blässhuhn und Ringeltaube nicht und nimmt die Stockente aus ('alle Enten, außer Stockente'); diese vier folgen der Bundesjagdzeit. Quellenlage: alle Einträge gegen die amtliche konsolidierte Fassung geprüft (gesetze.berlin.de, 'Zum 18.12.2026 aktuellste verfügbare Fassung der Gesamtausgabe', letzte berücksichtigte Änderung: Verordnung vom 22.08.2025, GVBl. S. 437).",
     "deferred": [
-      "Elterntierschutz nach § 22 Abs. 4 BJagdG: Für alle bejagbaren Arten außer Wildkaninchen dürfen während der Brut-/Setz- und Aufzuchtzeit die für die Aufzucht notwendigen Elterntiere nicht bejagt werden. Gilt insbesondere für die ganzjährigen Jagdzeiten von Waschbär und Nutria. Ausübungsbeschränkung, keine Kalender-Jagdzeit – nicht als Saison modelliert."
+      "Elterntierschutz nach § 22 Abs. 4 BJagdG: Während der Brut-/Setz- und Aufzuchtzeit dürfen die für die Aufzucht notwendigen Elterntiere nicht bejagt werden. Gilt insbesondere für die ganzjährigen Jagdzeiten von Waschbär und Nutria. Ausübungsbeschränkung, keine Kalender-Jagdzeit – nicht als Saison modelliert. Eine frühere Notiz nahm Wildkaninchen aus; die JagdA/ZV enthält keine solche Ausnahme.",
+      "Beim OVG Berlin-Brandenburg ist seit Februar/März 2026 ein Normenkontroll- und Eilantrag (PETA/DJGT) gegen die ganzjährige Jagdzeit auf Waschbär und Nutria und die Rehwild-Änderung anhängig gemacht; am 17.12.2026 keine Entscheidung gefunden. Bei Außervollzugsetzung wären diese Einträge zu ändern. Die konsolidierte Fassung vom 18.12.2026 enthält keinen Hinweis auf eine Außervollzugsetzung.",
+      "§ 5: Ausgesetztes Wild darf im Jagdjahr des Aussetzens in den betreffenden Jagdbezirken nicht bejagt werden, unabhängig von den Jagdzeiten. Nicht als Saison modelliert."
+    ],
+    "urls": [
+      "https://gesetze.berlin.de",
+      "https://www.parlament-berlin.de/ados/19/IIIPlen/vorgang/verordnungen/vo19-280.pdf"
     ]
   },
   "seasons": [
