@@ -299,6 +299,8 @@ grid stays below as a fallback (and the no-JS path).
   - BE: pending court challenge to the Waschbär/Nutria/Rehwild seasons (OVG Berlin-Brandenburg).
   - ST: the portal text of § 19 Abs. 2 Nr. 8 and 9 differs from the amending text for adult foxes and adult
     wood pigeons; the data follows the amending text.
+  - SN: the Graureiher limit for 2026/27 (16.8.2026–31.1.2027, max. 250) is in `conditionNotes` only, as the
+    model has no year-specific periods. Before 1.8.2027, remove it or replace it with the next announcement.
   - SL: Anlage 3 is silent on Sika, Gams, Wildtruthuhn, Höckerschwan, Bläss-/Ringelgans and gulls; they
     inherit the federal seasons.
 - **Human-verify the 11 draft states (#42).** The 10 web-sourced batch + SL are DRAFT pending a
