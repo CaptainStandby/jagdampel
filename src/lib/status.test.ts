@@ -142,6 +142,30 @@ describe("computeStatus: wrap-around period", () => {
     }));
 });
 
+describe("end of February (02-29) vs literal 28 February", () => {
+  const kindOn = (end: string, iso: string) =>
+    computeStatus(range([{ start: "07-01", end }]), at(iso)).kind;
+
+  it.each([
+    ["02-29", "2027-02-28T12:00:00Z", "open"],
+    ["02-29", "2027-03-01T12:00:00Z", "closed"],
+    ["02-29", "2028-02-28T12:00:00Z", "open"],
+    ["02-29", "2028-02-29T12:00:00Z", "open"],
+    ["02-29", "2028-02-29T23:30:00Z", "closed"], // 1 March in Berlin
+    ["02-29", "2028-03-01T12:00:00Z", "closed"],
+    ["02-28", "2028-02-28T12:00:00Z", "open"],
+    ["02-28", "2028-02-29T12:00:00Z", "closed"],
+  ])("end %s at %s → %s", (end, iso, kind) =>
+    expect(kindOn(end, iso)).toBe(kind),
+  );
+
+  it("overview: open in February, closed in March", () => {
+    const season = range([{ start: "07-01", end: "02-29" }]);
+    expect(monthStatus(season, 2)).toBe("open");
+    expect(monthStatus(season, 3)).toBe("closed");
+  });
+});
+
 describe("computeStatus: disjoint periods", () => {
   it("open in the first window", () =>
     expect(

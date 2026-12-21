@@ -32,3 +32,19 @@ describe("liveText: conditional seasons", () => {
       }),
     ).toBe("noch bis 30. Juni"));
 });
+
+describe("liveText: end of February", () => {
+  it("live text for an end-of-February season", () =>
+    expect(
+      liveText(
+        computeStatus(
+          {
+            key: "x",
+            type: "range",
+            periods: [{ start: "07-01", end: "02-29" }],
+          } as Season,
+          new Date("2028-02-29T12:00:00Z"),
+        ),
+      ),
+    ).toBe("noch bis Ende Februar"));
+});

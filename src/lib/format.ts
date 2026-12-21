@@ -15,8 +15,9 @@ const MONTHS_DE = [
   "Dezember",
 ];
 
-/** "09-01" → "1. September". */
+/** "09-01" → "1. September"; "02-29" means end of February in any year → "Ende Februar". */
 export function formatMonthDay(mmdd: string): string {
+  if (mmdd === "02-29") return "Ende Februar";
   const [month, day] = mmdd.split("-").map(Number);
   return `${day}. ${MONTHS_DE[month - 1]}`;
 }

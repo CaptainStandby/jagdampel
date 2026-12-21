@@ -17,10 +17,12 @@ const YEAR_DAYS = 365;
 /**
  * Position of a MM-DD date on the year axis, as a fraction 0..1. With
  * `inclusiveEnd`, returns the point *after* that day, so an end date covers its
- * whole box.
+ * whole box. "02-29" (end of February) counts as the 28th, the month's last day here.
  */
 export function dayFraction(mmdd: string, inclusiveEnd = false): number {
-  const [month, day] = mmdd.split("-").map(Number);
+  const [month, day] = (mmdd === "02-29" ? "02-28" : mmdd)
+    .split("-")
+    .map(Number);
   const dayOfYear =
     DAYS_BEFORE_MONTH[month - 1] + (day - 1) + (inclusiveEnd ? 1 : 0);
   return dayOfYear / YEAR_DAYS;
