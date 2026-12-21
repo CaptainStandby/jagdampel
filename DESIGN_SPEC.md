@@ -138,8 +138,9 @@ mode needed.
   `year-round` (_ganzjährig_; no `periods`), `closed` (_ganzjährige Schonzeit_; no `periods`).
 - **Permit-only** hunting (e.g. Bavaria Fischotter/Wolf — huntable only under an individual
   _Ausnahme/Befreiung_, no calendar) is `type: "range"` with **empty `periods` + `conditional: true`**
-  - `conditionNotes`. Status logic yields "not open now, only by permit"; the UI must show it
-    distinctly, never a plain 🟢.
+  - `conditionNotes`. The same encoding covers plan-triggered hunting (Brandenburg wolf: opened
+    by notification, no individual permit), so the UI label is the neutral "nur in Ausnahmefällen",
+    never a plain 🟢.
 - **`periods` is an array** — disjoint seasons (Schmaltiere `05-01`–`05-31` _und_ `09-01`–`01-31`).
 - **Dates are `MM-DD` only**; a period **wraps the year** when `end < start`. `02-28` is stored
   verbatim per the law (no leap-day handling yet).

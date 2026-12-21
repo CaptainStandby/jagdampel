@@ -20,8 +20,8 @@ export interface SeasonStatus {
   nextStart?: string;
   /** MM-DD on which the currently-active period ends (set for `open`/`conditional`-open). */
   activeEnd?: string;
-  /** Set when there is no calendar at all: huntable only under an individual permit. */
-  permitOnly?: boolean;
+  /** Set when there are no fixed dates: huntable only by permit or under a management plan. */
+  noCalendar?: boolean;
   /** The restriction wording, when conditional. */
   conditionNotes?: string | null;
 }
@@ -110,10 +110,10 @@ export function computeStatus(
 
   const periods = season.periods ?? [];
 
-  // Permit-only: a conditional season with no calendar is never plainly open and
+  // No calendar (permit-only or plan-triggered): such a season is never plainly open and
   // never "soon" — it is steadily "only under an exemption".
   if (conditional && periods.length === 0) {
-    return { kind: "conditional", permitOnly: true, ...base };
+    return { kind: "conditional", noCalendar: true, ...base };
   }
 
   const today = berlinDate(now);

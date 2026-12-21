@@ -1,7 +1,11 @@
 import { useMemo, useState, type JSX } from "react";
 import type { Season } from "../lib/seasons";
 import type { SeasonStatus, StatusKind } from "../lib/status";
-import { formatMonthDay, seasonCalendarText } from "../lib/format";
+import {
+  formatMonthDay,
+  NO_CALENDAR_TEXT,
+  seasonCalendarText,
+} from "../lib/format";
 import { SeasonStatusBadge } from "./SeasonStatusBadge";
 
 // Open first, then restricted, then soon, then the long tail of closed seasons —
@@ -37,9 +41,7 @@ export function liveText(status: SeasonStatus): string {
     case "conditional":
       if (status.activeEnd)
         return `noch bis ${formatMonthDay(status.activeEnd)}`;
-      return status.permitOnly
-        ? "nur mit Ausnahmegenehmigung"
-        : "nur mit Auflagen";
+      return status.noCalendar ? NO_CALENDAR_TEXT : "nur mit Auflagen";
     case "soon": {
       const days = status.daysUntilOpen ?? 0;
       const when = status.nextStart
