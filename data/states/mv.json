@@ -189,8 +189,7 @@
       "type": "range",
       "periods": [
         { "start": "08-01", "end": "08-31" },
-        { "start": "09-15", "end": "10-31" },
-        { "start": "11-01", "end": "01-15" }
+        { "start": "09-15", "end": "01-15" }
       ],
       "conditional": true,
       "conditionNotes": "15. September bis 31. Oktober nur zur Wildschadensverhütung auf neu mit Raps, Wintergetreide oder Gartenbaupflanzen bestellten Kulturen, einschließlich 100 m Abstand von der Kulturgrenze. Auf den in Anlage 27 der JagdZVO M-V genannten Gewässern und bis 400 m vom Ufer ist die Gänsejagd immer verboten.",
