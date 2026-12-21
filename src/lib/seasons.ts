@@ -4,7 +4,10 @@ export type Provenance = "state" | "federal";
 export interface Period {
   /** MM-DD inclusive */
   start: string;
-  /** MM-DD inclusive; a period wraps the year boundary when end < start */
+  /**
+   * MM-DD inclusive; a period wraps the year boundary when end < start.
+   * "02-29" means end of February in any year; "02-28" is a literal 28 February.
+   */
   end: string;
 }
 

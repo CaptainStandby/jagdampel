@@ -7,12 +7,20 @@ describe("formatMonthDay", () => {
     expect(formatMonthDay("09-01")).toBe("1. September"));
   it("01-31 → 31. Januar", () =>
     expect(formatMonthDay("01-31")).toBe("31. Januar"));
+  it("02-29 → Ende Februar", () =>
+    expect(formatMonthDay("02-29")).toBe("Ende Februar"));
+  it("02-28 stays a literal date", () =>
+    expect(formatMonthDay("02-28")).toBe("28. Februar"));
 });
 
 describe("formatPeriod", () => {
   it("renders a span with an en-dash", () =>
     expect(formatPeriod({ start: "09-01", end: "01-31" })).toBe(
       "1. September – 31. Januar",
+    ));
+  it("renders an end-of-February span", () =>
+    expect(formatPeriod({ start: "07-01", end: "02-29" })).toBe(
+      "1. Juli – Ende Februar",
     ));
 });
 

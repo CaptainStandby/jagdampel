@@ -18,6 +18,8 @@ describe("dayFraction", () => {
   it("01-01 → 0", () => expect(dayFraction("01-01")).toBe(0));
   it("12-31 inclusive end → 1.0", () =>
     expect(dayFraction("12-31", true)).toBe(1));
+  it("02-29 inclusive end stops where March starts", () =>
+    expect(dayFraction("02-29", true)).toBe(dayFraction("03-01")));
 });
 
 describe("seasonSegments", () => {
@@ -33,6 +35,11 @@ describe("seasonSegments", () => {
     expect(
       round(seasonSegments(range([{ start: "05-01", end: "05-31" }]))),
     ).toEqual([{ leftPct: 32.88, widthPct: 8.49, conditional: false }]));
+
+  it("01-01 → 02-29 covers exactly January and February", () =>
+    expect(
+      round(seasonSegments(range([{ start: "01-01", end: "02-29" }]))),
+    ).toEqual([{ leftPct: 0, widthPct: 16.16, conditional: false }]));
 
   it("wrap span 09-01 → 01-31 splits across year end", () =>
     expect(
