@@ -35,9 +35,11 @@ export function liveText(status: SeasonStatus): string {
         ? `noch bis ${formatMonthDay(status.activeEnd)}`
         : "";
     case "conditional":
-      return status.activeEnd
-        ? `noch bis ${formatMonthDay(status.activeEnd)}`
-        : "nur mit Ausnahmegenehmigung";
+      if (status.activeEnd)
+        return `noch bis ${formatMonthDay(status.activeEnd)}`;
+      return status.permitOnly
+        ? "nur mit Ausnahmegenehmigung"
+        : "nur mit Auflagen";
     case "soon": {
       const days = status.daysUntilOpen ?? 0;
       const when = status.nextStart
