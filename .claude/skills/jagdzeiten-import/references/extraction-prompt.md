@@ -54,7 +54,9 @@ and every sex/age class the law distinguishes — as its own entry.
 }
 ```
 Dates as `MM-DD`; a period wrapping the year has `end` < `start`; record disjoint periods as multiple
-entries in `periods`. Capture each class the document lists; do not infer classes it does not mention.
+entries in `periods`. "28. Februar" is `02-28`; "Ende Februar", "letzter Tag des Februars" and
+"Ablauf des Monats Februar" are `02-29` (only ever as an `end`). Capture each class the document lists;
+do not infer classes it does not mention.
 
 ## Output — return ALL of this as your final message (raw structured content, no preamble; it goes to
 an orchestrator, not a human)
