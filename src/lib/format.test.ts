@@ -27,10 +27,10 @@ describe("seasonCalendarText", () => {
       "keine Jagdzeit",
     ));
 
-  it("range with no periods → nur mit Ausnahmegenehmigung", () =>
+  it("range with no periods → nur in Ausnahmefällen", () =>
     expect(
       seasonCalendarText({ key: "x", type: "range", periods: [] } as Season),
-    ).toBe("nur mit Ausnahmegenehmigung"));
+    ).toBe("nur in Ausnahmefällen"));
 
   it("multiple periods joined with ·", () =>
     expect(

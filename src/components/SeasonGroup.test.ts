@@ -17,10 +17,10 @@ describe("liveText: conditional seasons", () => {
       }),
     ).toBe("nur mit Auflagen"));
 
-  it("permit-only (no periods) → nur mit Ausnahmegenehmigung", () =>
+  it("no calendar (permit or plan-triggered) → nur in Ausnahmefällen", () =>
     expect(
       textFor({ type: "range", conditional: true, conditionNotes: "n" }),
-    ).toBe("nur mit Ausnahmegenehmigung"));
+    ).toBe("nur in Ausnahmefällen"));
 
   it("open window with a restriction → shows its end", () =>
     expect(
