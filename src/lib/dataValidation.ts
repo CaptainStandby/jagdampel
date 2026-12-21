@@ -47,10 +47,12 @@ function validateEntry(
   for (const period of s.periods ?? []) {
     if (!DATE.test(period.start) || !DATE.test(period.end))
       push(`'${s.key}' bad period ${JSON.stringify(period)}`);
-    // No leap-day handling: the law's 28.02. is stored verbatim; a 02-29 boundary
-    // would silently roll to 01.03. in the status math.
-    if (period.start === "02-29" || period.end === "02-29")
-      push(`'${s.key}' uses 02-29 — store 02-28 (no leap-day handling)`);
+    // As an end, 02-29 means end of February in any year. As a start it would
+    // silently roll to 01.03. in non-leap years.
+    if (period.start === "02-29")
+      push(
+        `'${s.key}' starts on 02-29 — only valid as an end (end of February)`,
+      );
   }
   if (s.conditional && !s.conditionNotes)
     push(`'${s.key}' conditional but no conditionNotes`);

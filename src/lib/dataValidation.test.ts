@@ -152,23 +152,20 @@ describe("validateData: entry checks", () => {
       ),
     ).toBe(true));
 
-  it("flags a 02-29 boundary (no leap-day handling)", () =>
-    expect(
-      has(
-        run({
-          states: [
-            withState([
-              {
-                key: "reh/bock",
-                type: "range",
-                periods: [{ start: "01-01", end: "02-29" }],
-              },
-            ]),
-          ],
-        }),
-        /02-29/,
-      ),
-    ).toBe(true));
+  const withPeriod = (start: string, end: string) =>
+    run({
+      states: [
+        withState([
+          { key: "reh/bock", type: "range", periods: [{ start, end }] },
+        ]),
+      ],
+    });
+
+  it("accepts 02-29 as an end (end of February)", () =>
+    expect(has(withPeriod("01-01", "02-29"), /02-29/)).toBe(false));
+
+  it("flags 02-29 as a start", () =>
+    expect(has(withPeriod("02-29", "04-30"), /02-29/)).toBe(true));
 
   it("flags a conditional season without conditionNotes", () =>
     expect(

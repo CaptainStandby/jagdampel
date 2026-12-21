@@ -361,7 +361,7 @@
     {
       "key": "wolf",
       "type": "range",
-      "periods": [{ "start": "07-01", "end": "02-28" }],
+      "periods": [{ "start": "07-01", "end": "02-29" }],
       "conditional": true,
       "conditionNotes": "Keine allgemeine Jagdzeit. Nur als Schnellabschuss nach festgestelltem Nutztierriss (Wölfe jeden Alters, 1. Juli bis Ende Februar) oder in einem behördlich festgelegten Interventionsgebiet (Jungwölfe 1. Juli bis Ende Februar, übrige Wölfe 1. November bis Ende Februar); jeweils nur nach Maßgabe des Managementplans und bis zur Bekanntgabe des Jagdendes.",
       "notes": "DVO-NJagdG § 3 Abs. 3 (eingefügt durch VO vom 5. Oktober 2026, Nds. GVBl. 2026 Nr. 84), abweichend von § 22d Abs. 2 Satz 4 BJagdG; Managementplan: Allgemeinverfügung vom 29. Juni 2026 (Nds. MBl. 2026 Nr. 312). Gesetzestext: 'bis zum Ablauf des Monats Februar'."

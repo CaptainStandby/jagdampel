@@ -68,6 +68,8 @@ states call the same class different things — normalise to the key, keep the v
 | Legal wording | Encode as | Notes |
 |---|---|---|
 | open date span "vom X bis Y" | `range` + one period | end < start wraps the year (e.g. `07-01`→`02-28`) |
+| "bis 28. Februar" | `end: "02-28"` | literal date; closed on 29 February |
+| "Ende Februar" / "letzter Tag des Februars" / "Ablauf des Monats Februar" | `end: "02-29"` | last day of February in any year; valid only as an end |
 | two spans "X bis Y **und** A bis B" | `range` + two `periods` | one entry per disjoint window |
 | "ganzjährig" **in a Jagdzeit table** | `year-round` | means huntable all year (Schwarzwild, neozoa) |
 | "ganzjährig geschont" / "keine Jagdzeit" | `closed` | no open season; the species is still listed |
@@ -95,7 +97,6 @@ states call the same class different things — normalise to the key, keep the v
   seasons on one key yet. Omit and flag.
 - **Spatial restrictions** (Natura-2000 zones, distance buffers) live only as free text in
   `conditionNotes` — not machine-structured.
-- **Leap day**: `02-28` is stored verbatim per the law; no 29-Feb handling.
 
 > Distinguish a *clean age-class season* (e.g. Hessen "juvenile Ringeltauben 1.7.–10.2." — a single
 > season for the `jung` atom → model it) from a *stacked regime* (Bavaria's conditional damage-control

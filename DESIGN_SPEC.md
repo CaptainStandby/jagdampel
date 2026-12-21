@@ -142,8 +142,10 @@ mode needed.
     by notification, no individual permit), so the UI label is the neutral "nur in Ausnahmefällen",
     never a plain 🟢.
 - **`periods` is an array** — disjoint seasons (Schmaltiere `05-01`–`05-31` _und_ `09-01`–`01-31`).
-- **Dates are `MM-DD` only**; a period **wraps the year** when `end < start`. `02-28` is stored
-  verbatim per the law (no leap-day handling yet).
+- **Dates are `MM-DD` only**; a period **wraps the year** when `end < start`. "28. Februar" is
+  stored as `02-28` and excludes 29 February. "Ende Februar", "letzter Tag des Februars" and
+  "Ablauf des Monats Februar" are stored as `02-29`, valid only as an end: the last day of February
+  in any year, shown as "Ende Februar".
 - **`conditional`** marks seasons open only under legal restrictions (Vergrämung/Schadensabwehr,
   spatial limits, or a permit). Always surfaced distinctly from a plain open season.
 - **No `category` field (yet).** Game categories will live as `tags` on the taxonomy when added (§3).
@@ -416,7 +418,7 @@ official regulation before trusting it.
   (Wolf, Luchs, Wildkatze, Seehund, Fischotter, Wisent, Elch, Steinwild, Schneehase, Murmeltier,
   Wachtel, Auer-/Birk-/Rackel-/Haselwild, Alpenschneehuhn, Großtrappe, Graureiher, Haubentaucher,
   Säger, Greife, Falken, Kolkrabe).
-- **`02-28`** kept verbatim per the law (no leap-day handling).
+- **`02-28` vs `02-29`** follows the wording: a literal "28. Februar" vs "Ende Februar" (§ Conventions).
 - **`ganzjährig` is context-dependent.** In a Jagdzeit table it means year-round _huntable_
   (`year-round`); a species with no listed open season is `closed`. Hessen writes the latter explicitly
   as _"keine Jagdzeit"_. We read each per its surrounding heading — never map the word blindly.
