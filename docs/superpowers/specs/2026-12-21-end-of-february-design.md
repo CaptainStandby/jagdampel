@@ -11,8 +11,7 @@ affected date: 29 February 2028.
 An end date of `02-29` means "end of February": the last day of February in any year.
 `02-28` keeps meaning a literal 28 February.
 
-Non-goals: changing seasons whose regulation says "28. Februar", or giving the
-timeline a leap-year axis.
+Non-goal: changing seasons whose regulation says "28. Februar".
 
 ## Approaches
 
@@ -32,8 +31,12 @@ timeline a leap-year axis.
 - **Status:** no logic change expected in `computeStatus` or `monthStatus`; tests pin it.
 - **Text:** an `02-29` end reads "Ende Februar" in both the period ("1. Juli – Ende
   Februar") and the status line ("noch bis Ende Februar").
-- **Timeline:** the axis stays at 365 days. `02-29` is capped at the end of February, so
-  the bar does not run into March.
+- **Timeline:** the axis follows Berlin's current year: 366 days in a leap year, so
+  29 February has its own day; 365 days otherwise, with `02-29` capped at 28 February so
+  the bar does not run into March. On 29 February the "heute" marker is inside an "Ende
+  Februar" bar and past a "28. Februar" one. (Revised after review on #142: a fixed
+  365-day axis put the marker on the closing edge of an "Ende Februar" bar on leap day.)
+- **Text** stays "Ende Februar" in every year; it is what the regulation says.
 - **Docs:** `data/schema.json` (currently says `02-28` means end of February),
   `DESIGN_SPEC.md`, and the import skill's `references/schema.md`.
 

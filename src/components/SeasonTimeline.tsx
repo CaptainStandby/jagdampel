@@ -3,6 +3,7 @@ import type { SpeciesGroup } from "../lib/data";
 import type { Season } from "../lib/seasons";
 import { seasonCalendarText } from "../lib/format";
 import { seasonSegments, todayFraction } from "../lib/timeline";
+import { berlinDate } from "../lib/status";
 import { href } from "../lib/paths";
 
 const MONTHS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -25,14 +26,17 @@ function Bar({
   bold = false,
   season,
   todayPct,
+  year,
 }: {
   label: string;
   labelHref?: string;
   bold?: boolean;
   season: Season;
   todayPct: number;
+  /** Berlin's current year: picks the 365- or 366-day axis. */
+  year: number;
 }): JSX.Element {
-  const segments = seasonSegments(season);
+  const segments = seasonSegments(season, year);
   // A range with no drawable periods is permit-only / no-calendar — same rule the
   // status and text helpers use. Never leave the bar blank against a label that
   // says otherwise; draw a dashed outline (amber when restricted, else neutral).
@@ -96,6 +100,7 @@ export function SeasonTimeline({
   now: Date;
 }): JSX.Element {
   const todayPct = todayFraction(now) * 100;
+  const { year } = berlinDate(now);
 
   return (
     <div>
@@ -131,6 +136,7 @@ export function SeasonTimeline({
                 bold
                 season={group.entries[0].season}
                 todayPct={todayPct}
+                year={year}
               />
             );
           }
@@ -150,6 +156,7 @@ export function SeasonTimeline({
                   label={entry.classLabel ?? ""}
                   season={entry.season}
                   todayPct={todayPct}
+                  year={year}
                 />
               ))}
             </div>
