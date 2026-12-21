@@ -244,7 +244,7 @@ grid stays below as a fallback (and the no-JS path).
 - `data/schema.json` for the keyed model; `data/taxonomy.json` (86 species registry).
 - **`data/federal.json`** — complete § 2 BJagdG roster (82 entries; no-season species as `closed`).
 - **`data/states/*.json` — all 16 Bundesländer.** Deltas: SH 52, BY 37, HE 59,
-  MV 35, NI 57, HH 37, BB 51, SN 33, HB 16, RP 56, NW 60, BE 41, BW 62, ST 30, TH 48, SL 33.
+  MV 35, NI 57, HH 37, BB 51, SN 33, HB 16, RP 56, NW 60, BE 41, BW 62, ST 31, TH 48, SL 33.
   HH/BB/SN/HB/RP/NW/BE/BW/ST/TH were imported in one parallel multi-agent batch (one worktree+branch
   per state, web-sourced from each official Landesrecht portal). **These 10 are DRAFT/web-sourced and
   pending human verification** — per-state caveats live in each commit body; common one: schonzeiten.de
@@ -297,12 +297,11 @@ grid stays below as a fallback (and the no-JS path).
 - **Watch list after the 2026-12 audit:**
   - SH: bill Drs. 20/4717 would lift the state's wolf ban; not in the consolidated text of 18.12.2026.
   - BE: pending court challenge to the Waschbär/Nutria/Rehwild seasons (OVG Berlin-Brandenburg).
-  - ST: the portal text of § 19 Abs. 2 Nr. 8 and 9 differs from the amending text for adult foxes and adult
-    wood pigeons; the data follows the amending text.
+  - ST: the portal text of § 19 Abs. 2 Nr. 8 and 9 differs from the amending text. Adult foxes follow the
+    portal (1.8.–28.2.; the amending text says year-round), adult wood pigeons keep the crop-damage
+    condition of the amending text (missing on the portal). Both are the stricter reading.
   - SN: the Graureiher limit for 2026/27 (16.8.2026–31.1.2027, max. 250) is in `conditionNotes` only, as the
     model has no year-specific periods. Before 1.8.2027, remove it or replace it with the next announcement.
-  - SL: Anlage 3 is silent on Sika, Gams, Wildtruthuhn, Höckerschwan, Bläss-/Ringelgans and gulls; they
-    inherit the federal seasons.
 - **Human-verify the 11 draft states (#42).** The 10 web-sourced batch + SL are DRAFT pending a
   human check against each official Landesjagdverordnung. Genuinely a human task; per-state caveats
   live in the import commit bodies. (Schema/merge validation is now enforced in CI via
@@ -371,7 +370,7 @@ were re-checked against official consolidated texts supplied by the user. URLs a
 | SH   | No; consolidated text of 18.12.2026                    | `graureiher`, `wolf` closed, condition texts           |
 | SL   | No; last amended 30.1.2025, text of 18.12.2026         | none (all 40 rows of Anlage 3 match)                   |
 | SN   | No                                                     | Graureiher limit 2026/27 in the condition text         |
-| ST   | Yes: GVBl. LSA Nr. 21/2026 S. 1132, in force 1.12.2026 | 14 entries (deer, Sika, Fuchs, Dachs, geese, Iltis …)  |
+| ST   | Yes: GVBl. LSA Nr. 21/2026 S. 1132, in force 1.12.2026 | 13 entries (deer, Sika, Dachs, geese, Iltis …)         |
 | TH   | No                                                     | `rotwild/schmaltier` (conflict resolved), `graureiher` |
 
 - **Wolf modelling.** The federal season (1.7.–31.10., § 22d Abs. 2 BJagdG) only exists where a state
@@ -559,7 +558,7 @@ huntable). 33 deltas. Key points:
   (year-round), Nilgans, **Streifengans** (new taxonomy species). The combined row "Nil-, Kanada- und
   Streifengänse" was split to individual species (Kanadagans overrides federal to 1.8.–15.1.).
 - **Inferences / carryovers flagged:** Anlage 3 is silent on Höckerschwan, Bläßgans, Ringelgans and all
-  Möwen — these inherit the federal open seasons in the merge; whether SL actually hunts them or merely
-  omits absent species is unresolved (`source.deferred`). The `[*]` footnote (§ 22 Abs. 4 S. 1 BJagdG,
+  Möwen — these inherit the federal open seasons in the merge; decided
+  2026-12-21: species the state does not explicitly close follow federal law (`source.deferred`). The `[*]` footnote (§ 22 Abs. 4 S. 1 BJagdG,
   Elterntierschutz) on the four year-round rows is carried in `notes`, not modelled as conditional.
   Last amended 30.01.2025; Anlage 3 valid from 28.01.2022.
