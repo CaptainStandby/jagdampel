@@ -1,5 +1,12 @@
 # End-of-February Seasons Implementation Plan
 
+> **Superseded in part.** The timeline steps below describe a fixed 365-day axis that always
+> treats `02-29` as `02-28`. Commit 757a8b6 replaced that with a year-aware axis: 366 days in a
+> leap year, so 29 February has its own day. `dayFraction` and `seasonSegments` now take the
+> year. The current design is
+> `docs/superpowers/specs/2026-12-21-end-of-february-design.md`. Do not follow the timeline
+> steps here. The rest of the plan is a record of what was carried out.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Seasons whose regulation says "Ende Februar" stay open on 29 February.
