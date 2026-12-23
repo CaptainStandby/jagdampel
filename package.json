@@ -30,7 +30,11 @@
     "node": "24"
   },
   "overrides": {
-    "esbuild": "^0.28.1"
+    "esbuild": "^0.28.1",
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
