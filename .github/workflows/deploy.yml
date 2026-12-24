@@ -30,6 +30,20 @@ jobs:
       - name: Lint
         run: npm run lint
 
+  # Fails a PR only if it adds or updates a dependency to a version with a high or
+  # critical advisory. Advisories in dependencies the PR leaves alone don't block it;
+  # Dependabot alerts and security updates handle those.
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: high
+          fail-on-scopes: runtime, development
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -40,9 +54,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-
-      - name: Audit dependencies
-        run: npm audit --audit-level=high
 
       # Push to main / manual run: plain suite (coverage is PR-only, below).
       - name: Run tests
