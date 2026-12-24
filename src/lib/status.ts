@@ -148,7 +148,8 @@ export function computeStatus(
   return { kind: "closed", nextStart: next?.start, ...base };
 }
 
-// Last day of each month in the fixed non-leap model (matches the 02-28 convention).
+// Last day of each month in a non-leap year. Checking 28 February is enough for the
+// month overview: a season ending "02-29" (end of February) also covers the 28th.
 const MONTH_LAST_DAY = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 /** Coarser, month-granular status for the cross-state overview matrix. */
